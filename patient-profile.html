@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الملف الطبي - Amany Clinic</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--primary:#24558a;
+--primary-dark:#173b66;
+--primary-light:#eaf2fb;
+--accent:#4384bb;
+--bg:#f3f6fb;
+--text:#26364a;
+--muted:#8190a3;
+--border:#e7edf4;
+--success:#24866d;
+--danger:#c84d55;
+--white:#ffffff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+font-family:'Cairo',sans-serif;
+background:var(--bg);
+color:var(--text);
+line-height:1.7;
+}
+
+button,input,textarea,select{font-family:inherit}
+
+.page{
+max-width:1180px;
+margin:auto;
+padding:25px 20px 40px;
+}
+
+/* Header */
+
+.header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:22px;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.brand-icon{
+width:48px;
+height:48px;
+border-radius:15px;
+background:var(--primary);
+color:white;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:25px;
+box-shadow:0 5px 15px #24558a30;
+}
+
+.header h1{
+font-size:23px;
+color:var(--primary-dark);
+font-weight:800;
+}
+
+.header p{
+font-size:12px;
+color:var(--muted);
+}
+
+.header-actions{
+display:flex;
+gap:9px;
+flex-wrap:wrap;
+}
+
+.back,.print-btn{
+border:none;
+text-decoration:none;
+padding:10px 16px;
+border-radius:9px;
+font-size:12px;
+font-weight:700;
+cursor:pointer;
+}
+
+.back{
+background:white;
+color:var(--primary);
+border:1px solid var(--border);
+}
+
+.print-btn{
+background:var(--primary);
+color:white;
+}
+
+/* Patient hero */
+
+.patient-hero{
+background:linear-gradient(120deg,#173b66,#2c659e);
+color:white;
+border-radius:18px;
+padding:25px;
+margin-bottom:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:20px;
+flex-wrap:wrap;
+box-shadow:0 8px 25px #173b6618;
+}
+
+.patient-main{
+display:flex;
+align-items:center;
+gap:17px;
+}
+
+.patient-avatar{
+width:65px;
+height:65px;
+border-radius:18px;
+background:#ffffff22;
+border:1px solid #ffffff35;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:31px;
+}
+
+.patient-name{
+font-size:23px;
+font-weight:800;
+margin-bottom:3px;
+}
+
+.patient-id{
+font-size:12px;
+color:#d7e6f7;
+}
+
+.patient-status{
+background:#ffffff20;
+border:1px solid #ffffff40;
+padding:6px 13px;
+border-radius:30px;
+font-size:11px;
+white-space:nowrap;
+}
+
+.hero-edit{
+background:white;
+color:var(--primary-dark);
+border:none;
+padding:10px 15px;
+border-radius:9px;
+font-weight:700;
+font-size:12px;
+cursor:pointer;
+}
+
+/* Statistics */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:14px;
+margin-bottom:22px;
+}
+
+.stat-card{
+background:white;
+border:1px solid var(--border);
+border-radius:14px;
+padding:17px;
+display:flex;
+align-items:center;
+gap:12px;
+box-shadow:0 3px 12px #172d4606;
+}
+
+.stat-icon{
+width:43px;
+height:43px;
+border-radius:12px;
+background:var(--primary-light);
+color:var(--primary);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:20px;
+flex-shrink:0;
+}
+
+.stat-label{
+font-size:11px;
+color:var(--muted);
+}
+
+.stat-number{
+font-size:21px;
+font-weight:800;
+color:var(--primary-dark);
+line-height:1.4;
+}
+
+/* Cards */
+
+.card{
+background:white;
+border:1px solid var(--border);
+border-radius:15px;
+padding:23px;
+margin-bottom:19px;
+box-shadow:0 3px 13px #172d4607;
+}
+
+.card-heading{
+display:flex;
+align-items:center;
+gap:11px;
+margin-bottom:20px;
+padding-bottom:14px;
+border-bottom:1px solid var(--border);
+}
+
+.heading-icon{
+width:39px;
+height:39px;
+border-radius:11px;
+background:var(--primary-light);
+color:var(--primary);
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:19px;
+flex-shrink:0;
+}
+
+.card h2{
+color:var(--primary-dark);
+font-size:16px;
+font-weight:800;
+}
+
+.card-subtitle{
+font-size:11px;
+color:var(--muted);
+margin-top:2px;
+}
+
+/* Personal information */
+
+.info-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:13px;
+}
+
+.info{
+background:#f7f9fc;
+border:1px solid #edf1f6;
+padding:14px;
+border-radius:10px;
+min-width:0;
+}
+
+.info label{
+display:block;
+color:var(--muted);
+font-size:11px;
+margin-bottom:5px;
+}
+
+.info p{
+font-size:13px;
+font-weight:700;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+}
+
+.section-text{
+background:#f7f9fc;
+border:1px solid #edf1f6;
+padding:16px;
+border-radius:10px;
+min-height:65px;
+font-size:13px;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+}
+
+.empty{color:#a1adba;font-weight:400!important}
+
+/* Forms */
+
+.field{
+display:flex;
+flex-direction:column;
+gap:6px;
+margin-bottom:15px;
+}
+
+.field label{
+font-size:12px;
+font-weight:700;
+color:#44546a;
+}
+
+.field input,.field textarea,.field select{
+width:100%;
+padding:11px 12px;
+border:1px solid #dce5ef;
+border-radius:9px;
+font-size:12px;
+background:#fbfcfe;
+color:var(--text);
+outline:none;
+transition:.2s;
+}
+
+.field input:focus,.field textarea:focus,.field select:focus{
+border-color:var(--accent);
+box-shadow:0 0 0 3px #4384bb15;
+background:white;
+}
+
+.field textarea{
+min-height:85px;
+resize:vertical;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:0 17px;
+}
+
+.full{grid-column:1/-1}
+
+.save,.cancel,.edit,.print-btn,.action-btn{
+font-family:inherit;
+cursor:pointer;
+transition:.2s;
+}
+
+.save{
+background:var(--primary);
+color:white;
+border:none;
+padding:11px 20px;
+border-radius:9px;
+font-size:12px;
+font-weight:700;
+}
+
+.save:hover,.print-btn:hover{background:var(--primary-dark)}
+
+.cancel{
+background:#edf1f6;
+color:#526174;
+border:none;
+padding:11px 17px;
+border-radius:9px;
+font-size:12px;
+margin-right:7px;
+}
+
+.edit{
+background:var(--primary-light);
+color:var(--primary);
+border:1px solid #dce9f7;
+padding:9px 14px;
+border-radius:9px;
+font-size:12px;
+font-weight:700;
+margin-top:15px;
+}
+
+.message{
+color:var(--success);
+font-size:12px;
+margin-top:10px;
+}
+
+/* Tables */
+
+.table-container{
+overflow-x:auto;
+margin-top:18px;
+border:1px solid var(--border);
+border-radius:11px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+min-width:680px;
+}
+
+th{
+background:#f1f5fa;
+color:var(--primary-dark);
+padding:13px 11px;
+text-align:right;
+font-size:11px;
+font-weight:800;
+white-space:nowrap;
+}
+
+td{
+padding:12px 11px;
+border-bottom:1px solid #edf1f5;
+font-size:11px;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+vertical-align:top;
+}
+
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f9fbfe}
+
+.action-btn{
+border:none;
+padding:7px 10px;
+border-radius:7px;
+font-size:10px;
+color:white;
+margin:2px;
+white-space:nowrap;
+}
+
+.edit-btn{background:var(--primary)}
+.delete-btn{background:var(--danger)}
+
+.empty-table{
+text-align:center;
+color:var(--muted);
+padding:20px;
+font-size:12px;
+}
+
+.section-note{
+font-size:11px;
+color:var(--muted);
+margin-bottom:17px;
+}
+
+footer{
+text-align:center;
+color:#98a6b6;
+font-size:11px;
+padding:22px 0 5px;
+}
+
+/* Responsive */
+
+@media(max-width:750px){
+.page{padding:17px 12px 30px}
+.stats{grid-template-columns:repeat(2,1fr)}
+.patient-hero{padding:19px}
+.card{padding:17px}
+.header h1{font-size:20px}
+}
+
+@media(max-width:480px){
+.header{align-items:flex-start}
+.header-actions{width:100%}
+.header-actions>*{flex:1;text-align:center}
+.patient-name{font-size:19px}
+.patient-avatar{width:53px;height:53px}
+.info-grid,.form-grid{grid-template-columns:1fr}
+.full{grid-column:auto}
+.stat-card{padding:12px;gap:9px}
+.stat-icon{width:36px;height:36px}
+.stat-number{font-size:19px}
+}
+
+/* Print */
+
+@media print{
+body{background:white!important;color:black!important}
+.page{max-width:100%;padding:5px}
+.header-actions,button,form,footer{display:none!important}
+.patient-hero{
+background:white!important;
+color:black!important;
+border:1px solid #ddd;
+box-shadow:none;
+}
+.patient-id{color:#555}
+.patient-status{color:black;border-color:#ddd}
+.patient-name{color:black}
+.patient-avatar{background:#eee;color:black}
+.card,.stat-card{
+box-shadow:none!important;
+border:1px solid #ddd;
+break-inside:avoid;
+}
+.heading-icon,.stat-icon{background:#eee!important;color:black}
+.card h2,.header h1,.stat-number{color:black}
+.info,.section-text{background:white!important}
+.table-container{overflow:visible}
+table{min-width:100%}
+th,td{font-size:9px;padding:6px}
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<header class="header">
+<div class="brand">
+<div class="brand-icon">✚</div>
+<div>
+<h1>Amany Clinic</h1>
+<p>عيادة د. أماني منصور - الباطنة</p>
+</div>
+</div>
+
+<div class="header-actions">
+<a href="patients.html" class="back">← العودة لقائمة المرضى</a>
+<button type="button" class="print-btn" onclick="window.print()">🖨️ طباعة الملف PDF</button>
+</div>
+</header>
+
+<section class="patient-hero">
+<div class="patient-main">
+<div class="patient-avatar">👤</div>
+<div>
+<div class="patient-name" id="patientName">جاري تحميل البيانات...</div>
+<div class="patient-id" id="patientId"></div>
+</div>
+</div>
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<span class="patient-status">● ملف طبي</span>
+<button type="button" class="hero-edit" id="editButton">✏️ تعديل البيانات</button>
+</div>
+</section>
+
+<section class="stats">
+<div class="stat-card">
+<div class="stat-icon">🩺</div>
+<div>
+<div class="stat-label">عدد الزيارات</div>
+<div class="stat-number" id="visitsCount">0</div>
+</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon">🔬</div>
+<div>
+<div class="stat-label">التحاليل والفحوصات</div>
+<div class="stat-number" id="labsCount">0</div>
+</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon">💊</div>
+<div>
+<div class="stat-label">الأدوية المسجلة</div>
+<div class="stat-number" id="medicinesCount">0</div>
+</div>
+</div>
+<div class="stat-card">
+<div class="stat-icon">📅</div>
+<div>
+<div class="stat-label">آخر زيارة</div>
+<div class="stat-number" id="lastVisit" style="font-size:13px">لا يوجد</div>
+</div>
+</div>
+</section>
+
+<section class="card">
+<div class="card-heading">
+<div class="heading-icon">👤</div>
+<div>
+<h2>البيانات الشخصية</h2>
+<div class="card-subtitle">المعلومات الأساسية للمريض</div>
+</div>
+</div>
+
+<div class="info-grid" id="personalInfo">
+<div class="info"><label>رقم الهاتف</label><p id="phone"></p></div>
+<div class="info"><label>السن</label><p id="age"></p></div>
+<div class="info"><label>النوع</label><p id="gender"></p></div>
+<div class="info"><label>تاريخ الميلاد</label><p id="birthDate"></p></div>
+<div class="info full"><label>العنوان</label><p id="address"></p></div>
+</div>
+
+<div id="editForm" style="display:none;margin-top:20px">
+<form id="patientEditForm">
+<div class="form-grid">
+<div class="field"><label>اسم المريض</label><input type="text" id="editName" required></div>
+<div class="field"><label>رقم الهاتف</label><input type="tel" id="editPhone"></div>
+<div class="field"><label>السن</label><input type="number" id="editAge" min="0"></div>
+<div class="field">
+<label>النوع</label>
+<select id="editGender">
+<option value="">اختر النوع</option>
+<option value="ذكر">ذكر</option>
+<option value="أنثى">أنثى</option>
+</select>
+</div>
+<div class="field"><label>تاريخ الميلاد</label><input type="date" id="editBirthDate"></div>
+<div class="field"><label>العنوان</label><input type="text" id="editAddress"></div>
+<div class="field full"><label>الشكوى الرئيسية</label><textarea id="editComplaint"></textarea></div>
+<div class="field full"><label>التاريخ المرضي</label><textarea id="editHistory"></textarea></div>
+<div class="field full"><label>ملاحظات إضافية</label><textarea id="editNotes"></textarea></div>
+</div>
+<button type="submit" class="save">حفظ التعديلات</button>
+<button type="button" class="cancel" id="cancelEdit">إلغاء</button>
+</form>
+</div>
+</section>
+
+<section class="card">
+<div class="card-heading">
+<div class="heading-icon">🩺</div>
+<div>
+<h2>الشكوى الرئيسية</h2>
+<div class="card-subtitle">الشكوى الأساسية المسجلة للمريض</div>
+</div>
+</div>
+<div class="section-text" id="complaint"></div>
+</section>
+
+<section class="card">
+<div class="card-heading">
+<div class="heading-icon">📚</div>
+<div>
+<h2>التاريخ المرضي</h2>
+<div class="card-subtitle">التاريخ الصحي والأمراض السابقة</div>
+</div>
+</div>
+<div class="section-text" id="history"></div>
+</section>
+
+<section class="card">
+<div class="card-heading">
+<div class="heading-icon">📝</div>
+<div>
+<h2>ملاحظات إضافية</h2>
+<div class="card-subtitle">ملاحظات خاصة بملف المريض</div>
+</div>
+</div>
+<div class="section-text" id="notes"></div>
+</section>
+
+<section class="card">
+<div class="card-heading">
+<div class="heading-icon">🔬</div>
+<div>
+<h2>التحاليل والفحوصات</h2>
+<div class="card-subtitle">إضافة ومتابعة نتائج التحاليل</div>
+</div>
+</div>
+
+<form id="labForm">
+<div class="form-grid">
+<div class="field"><label>اسم التحليل أو الفحص *</label><input type="text" id="labName" required></div>
+<div class="field"><label>تاريخ التحليل *</label><input type="date" id="labDate" required></div>
+<div class="field full"><label>نتيجة التحليل</label><textarea id="labResult"></textarea></div>
+<div class="field full"><label>ملاحظات الطبيب</label><textarea id="labNotes"></textarea></div>
+</div>
+<button type="submit" class="save">＋ حفظ التحليل</button>
+<p id="labMessage" class="message"></p>
+</form>
+
+<div class="table-container">
+<table>
+<thead><tr><th>اسم التحليل</th><th>التاريخ</th><th>النتيجة</th><th>ملاحظات الطبيب</th><th>الإجراءات</th></tr></thead>
+<tbody id="labsTable"></tbody>
+</table>
+</div>
+<div id="emptyLabs" class="empty-table">لا توجد تحاليل مسجلة لهذا المريض حتى الآن.</div>
+</section>
+
+<section class="card">
+<div class="card-heading">
+<div class="heading-icon">💊</div>
+<div>
+<h2>العلاج والأدوية</h2>
+<div class="card-subtitle">تسجيل الأدوية والجرعات ومدة العلاج</div>
+</div>
+</div>
+
+<form id="medicineForm">
+<div class="form-grid">
+<div class="field"><label>اسم الدواء *</label><input type="text" id="medicineName" required></div>
+<div class="field"><label>الجرعة *</label><input type="text" id="dosage" required></div>
+<div class="field"><label>عدد مرات الاستخدام</label><input type="text" id="frequency"></div>
+<div class="field"><label>مدة العلاج</label><input type="text" id="duration"></div>
+<div class="field"><label>تاريخ بداية العلاج</label><input type="date" id="startDate"></div>
+<div class="field"><label>ملاحظات الطبيب</label><textarea id="medicineNotes"></textarea></div>
+</div>
+<button type="submit" class="save">＋ حفظ الدواء</button>
+<p id="medicineMessage" class="message"></p>
+</form>
+
+<div class="table-container">
+<table>
+<thead><tr><th>اسم الدواء</th><th>الجرعة</th><th>مرات الاستخدام</th><th>مدة العلاج</th><th>تاريخ البداية</th><th>ملاحظات</th><th>الإجراءات</th></tr></thead>
+<tbody id="medicinesTable"></tbody>
+</table>
+</div>
+<div id="emptyMedicines" class="empty-table">لا توجد أدوية مسجلة لهذا المريض حتى الآن.</div>
+</section>
+
+<section class="card">
+<div class="card-heading">
+<div class="heading-icon">📅</div>
+<div>
+<h2>سجل الزيارات والمتابعة</h2>
+<div class="card-subtitle">تاريخ الزيارات والتشخيص وخطة العلاج</div>
+</div>
+</div>
+
+<p class="section-note">سجلي تفاصيل كل زيارة للاحتفاظ بالتاريخ الطبي الكامل للمريض.</p>
+
+<button type="button" class="save" id="showVisitForm" style="margin-bottom:15px">
+＋ إضافة زيارة جديدة
+</button>
+
+<form id="visitForm" style="display:none">
+<div class="form-grid">
+<div class="field"><label>تاريخ الزيارة *</label><input type="date" id="visitDate" required></div>
+<div class="field"><label>موعد المتابعة القادمة</label><input type="date" id="nextVisit"></div>
+<div class="field full"><label>الشكوى أثناء الزيارة *</label><textarea id="visitComplaint" required></textarea></div>
+<div class="field full"><label>التشخيص</label><textarea id="diagnosis"></textarea></div>
+<div class="field"><label>قياس ضغط الدم</label><input type="text" id="bloodPressure" placeholder="مثال: 120/80"></div>
+<div class="field"><label>الوزن (كجم)</label><input type="number" id="weight" min="0" step="0.1"></div>
+<div class="field full">
+<label>💊 خطة العلاج الخاصة بهذه الزيارة</label>
+<textarea id="visitTreatment" placeholder="اكتبي العلاج الموصوف للمريض وتعليمات الاستخدام..."></textarea>
+</div>
+<div class="field full"><label>ملاحظات الطبيب</label><textarea id="visitNotes"></textarea></div>
+</div>
+<button type="submit" class="save">＋ حفظ الزيارة</button>
+<p id="visitMessage" class="message"></p>
+</form>
+
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>تاريخ الزيارة</th>
+<th>الشكوى</th>
+<th>التشخيص</th>
+<th>الضغط</th>
+<th>الوزن</th>
+<th>خطة العلاج</th>
+<th>المتابعة القادمة</th>
+<th>ملاحظات الطبيب</th>
+<th>الإجراءات</th>
+</tr>
+</thead>
+<tbody id="visitsTable"></tbody>
+</table>
+</div>
+<div id="emptyVisits" class="empty-table">لا توجد زيارات مسجلة لهذا المريض حتى الآن.</div>
+</section>
+
+<footer>© 2026 Amany Clinic - All Rights Reserved</footer>
+</div>
+
+<script>
+function getPatients(){
+try{
+const data=JSON.parse(localStorage.getItem("clinicPatients")||"[]");
+return Array.isArray(data)?data:[];
+}catch(error){return [];}
+}
+
+let patients=getPatients();
+
+function savePatients(){
+localStorage.setItem("clinicPatients",JSON.stringify(patients));
+}
+
+const params=new URLSearchParams(window.location.search);
+const patientId=params.get("id");
+let patient=patients.find(p=>String(p.id)===patientId);
+
+function showValue(id,value){
+const element=document.getElementById(id);
+element.textContent=value||"غير مسجل";
+element.classList.toggle("empty",!value);
+}
+
+function updateStatistics(){
+document.getElementById("visitsCount").textContent=patient.visits.length;
+document.getElementById("labsCount").textContent=patient.labs.length;
+document.getElementById("medicinesCount").textContent=patient.medications.length;
+
+if(patient.visits.length){
+const sorted=[...patient.visits].sort((a,b)=>
+String(b.visitDate||"").localeCompare(String(a.visitDate||""))
+);
+document.getElementById("lastVisit").textContent=sorted[0].visitDate||"غير مسجل";
+}else{
+document.getElementById("lastVisit").textContent="لا يوجد";
+}
+}
+
+function refreshPatientInfo(){
+document.getElementById("patientName").textContent=patient.name||"غير مسجل";
+document.getElementById("patientId").textContent="رقم الملف: "+patient.id;
+showValue("phone",patient.phone);
+showValue("age",patient.age);
+showValue("gender",patient.gender);
+showValue("birthDate",patient.birthDate);
+showValue("address",patient.address);
+showValue("complaint",patient.complaint);
+showValue("history",patient.history);
+showValue("notes",patient.notes);
+updateStatistics();
+}
+
+function openEditForm(){
+document.getElementById("editName").value=patient.name||"";
+document.getElementById("editPhone").value=patient.phone||"";
+document.getElementById("editAge").value=patient.age||"";
+document.getElementById("editGender").value=patient.gender||"";
+document.getElementById("editBirthDate").value=patient.birthDate||"";
+document.getElementById("editAddress").value=patient.address||"";
+document.getElementById("editComplaint").value=patient.complaint||"";
+document.getElementById("editHistory").value=patient.history||"";
+document.getElementById("editNotes").value=patient.notes||"";
+document.getElementById("personalInfo").style.display="none";
+document.getElementById("editForm").style.display="block";
+}
+
+function closeEditForm(){
+document.getElementById("editForm").style.display="none";
+document.getElementById("personalInfo").style.display="grid";
+}
+
+const settings={
+labs:{
+table:"labsTable",empty:"emptyLabs",form:"labForm",message:"labMessage",
+values:item=>[item.name,item.date,item.result,item.notes],
+fields:[["name","اسم التحليل"],["date","تاريخ التحليل"],["result","نتيجة التحليل"],["notes","ملاحظات الطبيب"]],
+required:["name","date"]
+},
+medications:{
+table:"medicinesTable",empty:"emptyMedicines",form:"medicineForm",message:"medicineMessage",
+values:item=>[item.name,item.dosage,item.frequency,item.duration,item.startDate,item.notes],
+fields:[["name","اسم الدواء"],["dosage","الجرعة"],["frequency","عدد مرات الاستخدام"],["duration","مدة العلاج"],["startDate","تاريخ بداية العلاج"],["notes","ملاحظات الطبيب"]],
+required:["name","dosage"]
+},
+visits:{
+table:"visitsTable",empty:"emptyVisits",form:"visitForm",message:"visitMessage",
+values:item=>[
+item.visitDate,item.complaint,item.diagnosis,item.bloodPressure,
+item.weight?item.weight+" كجم":"",
+item.treatment,item.nextVisit,item.notes
+],
+fields:[
+["visitDate","تاريخ الزيارة"],
+["nextVisit","موعد المتابعة القادمة"],
+["complaint","الشكوى أثناء الزيارة"],
+["diagnosis","التشخيص"],
+["bloodPressure","قياس ضغط الدم"],
+["weight","الوزن"],
+["treatment","خطة العلاج"],
+["notes","ملاحظات الطبيب"]
+],
+required:["visitDate","complaint"]
+}
+};
+
+function addTableRow(type,item){
+const config=settings[type];
+const row=document.createElement("tr");
+
+config.values(item).forEach(value=>{
+const cell=document.createElement("td");
+cell.textContent=value||"غير مسجل";
+row.appendChild(cell);
+});
+
+const actionCell=document.createElement("td");
+
+const editButton=document.createElement("button");
+editButton.type="button";
+editButton.className="action-btn edit-btn";
+editButton.textContent="✏️ تعديل";
+editButton.addEventListener("click",()=>editRecord(type,item.id));
+
+const deleteButton=document.createElement("button");
+deleteButton.type="button";
+deleteButton.className="action-btn delete-btn";
+deleteButton.textContent="🗑️ حذف";
+deleteButton.addEventListener("click",()=>deleteRecord(type,item.id));
+
+actionCell.appendChild(editButton);
+actionCell.appendChild(deleteButton);
+row.appendChild(actionCell);
+document.getElementById(config.table).appendChild(row);
+}
+
+function renderRecords(type){
+const config=settings[type];
+const table=document.getElementById(config.table);
+table.innerHTML="";
+const records=patient[type]||[];
+document.getElementById(config.empty).style.display=records.length===0?"block":"none";
+records.forEach(item=>addTableRow(type,item));
+updateStatistics();
+}
+
+function displayLabs(){renderRecords("labs")}
+function displayMedicines(){renderRecords("medications")}
+function displayVisits(){renderRecords("visits")}
+
+function editRecord(type,itemId){
+const config=settings[type];
+const records=patient[type]||[];
+const item=records.find(record=>String(record.id)===String(itemId));
+if(!item)return;
+
+const updated={...item};
+
+for(const [key,label] of config.fields){
+let value=prompt("تعديل "+label,updated[key]??"");
+if(value===null)return;
+value=value.trim();
+
+if(config.required.includes(key)&&!value){
+alert("هذا الحقل مطلوب ولا يمكن تركه فارغاً.");
+return;
+}
+updated[key]=value;
+}
+
+const oldItem={...item};
+Object.assign(item,updated);
+
+try{
+savePatients();
+renderRecords(type);
+alert("تم تعديل السجل بنجاح ❤️");
+}catch(error){
+Object.assign(item,oldItem);
+alert("حدث خطأ أثناء الحفظ.");
+}
+}
+
+function deleteRecord(type,itemId){
+const confirmed=confirm("هل أنت متأكدة من حذف هذا السجل؟");
+if(!confirmed)return;
+
+const oldRecords=[...patient[type]];
+patient[type]=oldRecords.filter(item=>String(item.id)!==String(itemId));
+
+try{
+savePatients();
+renderRecords(type);
+alert("تم حذف السجل بنجاح.");
+}catch(error){
+patient[type]=oldRecords;
+alert("حدث خطأ أثناء الحذف.");
+}
+}
+
+function addRecord(type,item){
+const oldRecords=[...patient[type]];
+patient[type].push(item);
+
+try{
+savePatients();
+renderRecords(type);
+document.getElementById(settings[type].form).reset();
+document.getElementById(settings[type].message).textContent="تم الحفظ بنجاح ❤️";
+}catch(error){
+patient[type]=oldRecords;
+alert("تعذر حفظ البيانات.");
+}
+}
+
+if(patient){
+
+if(!Array.isArray(patient.labs))patient.labs=[];
+if(!Array.isArray(patient.medications))patient.medications=[];
+if(!Array.isArray(patient.visits))patient.visits=[];
+
+refreshPatientInfo();
+
+document.getElementById("editButton").addEventListener("click",openEditForm);
+document.getElementById("cancelEdit").addEventListener("click",closeEditForm);
+
+document.getElementById("patientEditForm").addEventListener("submit",function(event){
+event.preventDefault();
+
+const updated={
+name:document.getElementById("editName").value.trim(),
+phone:document.getElementById("editPhone").value.trim(),
+age:document.getElementById("editAge").value,
+gender:document.getElementById("editGender").value,
+birthDate:document.getElementById("editBirthDate").value,
+address:document.getElementById("editAddress").value.trim(),
+complaint:document.getElementById("editComplaint").value.trim(),
+history:document.getElementById("editHistory").value.trim(),
+notes:document.getElementById("editNotes").value.trim()
+};
+
+if(!updated.name){
+alert("من فضلك اكتبي اسم المريض.");
+return;
+}
+
+const oldData={...patient};
+Object.assign(patient,updated);
+
+try{
+savePatients();
+refreshPatientInfo();
+closeEditForm();
+alert("تم تحديث بيانات المريض بنجاح ❤️");
+}catch(error){
+Object.assign(patient,oldData);
+alert("حدث خطأ أثناء الحفظ.");
+}
+});
+
+displayLabs();
+displayMedicines();
+displayVisits();
+document.getElementById("showVisitForm").addEventListener("click",function(){
+document.getElementById("visitForm").style.display="block";
+this.style.display="none";
+document.getElementById("visitForm").scrollIntoView({behavior:"smooth",block:"start"});
+});
+document.getElementById("labForm").addEventListener("submit",function(event){
+event.preventDefault();
+addRecord("labs",{
+id:Date.now(),
+name:document.getElementById("labName").value.trim(),
+date:document.getElementById("labDate").value,
+result:document.getElementById("labResult").value.trim(),
+notes:document.getElementById("labNotes").value.trim()
+});
+});
+
+document.getElementById("medicineForm").addEventListener("submit",function(event){
+event.preventDefault();
+addRecord("medications",{
+id:Date.now(),
+name:document.getElementById("medicineName").value.trim(),
+dosage:document.getElementById("dosage").value.trim(),
+frequency:document.getElementById("frequency").value.trim(),
+duration:document.getElementById("duration").value.trim(),
+startDate:document.getElementById("startDate").value,
+notes:document.getElementById("medicineNotes").value.trim()
+});
+});
+
+document.getElementById("visitForm").addEventListener("submit",function(event){
+event.preventDefault();
+addRecord("visits",{
+id:Date.now(),
+visitDate:document.getElementById("visitDate").value,
+nextVisit:document.getElementById("nextVisit").value,
+complaint:document.getElementById("visitComplaint").value.trim(),
+diagnosis:document.getElementById("diagnosis").value.trim(),
+bloodPressure:document.getElementById("bloodPressure").value.trim(),
+weight:document.getElementById("weight").value,
+treatment:document.getElementById("visitTreatment").value.trim(),
+notes:document.getElementById("visitNotes").value.trim()
+});
+});
+
+}else{
+document.getElementById("patientName").textContent="لم يتم العثور على المريض";
+document.getElementById("patientId").textContent="ارجعي لقائمة المرضى واختاري مريضاً مسجلاً.";
+document.querySelectorAll(".card,.stats,.patient-hero").forEach(element=>{
+if(!element.querySelector("#patientName"))element.style.display="none";
+});
+document.getElementById("editButton").style.display="none";
+}
+</script>
+</body>
+</html>

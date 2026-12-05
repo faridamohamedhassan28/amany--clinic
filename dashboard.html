@@ -1,0 +1,1139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم - Amany Clinic</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;background:#f4f7fb;color:#263449}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:250px;background:#173b50;color:white;padding:30px 18px;flex-shrink:0}
+.logo{font-size:23px;font-weight:800;text-align:center;margin-bottom:40px}
+.logo span{color:#77c9bd}
+.sidebar-title{color:#9db8c5;font-size:12px;margin:20px 12px 12px}
+.sidebar a{display:block;color:#e1edf1;text-decoration:none;padding:13px 15px;border-radius:10px;margin-bottom:8px;font-size:14px;transition:.3s}
+.sidebar a:hover,.sidebar a.active{background:#28586b;color:white}
+.main{flex:1;padding:30px;min-width:0}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:30px}
+.topbar h1{font-size:25px;color:#173b50}
+.topbar p{color:#8995a5;font-size:13px;margin-top:5px}
+.doctor-name{background:white;padding:12px 18px;border-radius:12px;color:#28586b;font-weight:700}
+.welcome{background:linear-gradient(120deg,#173b50,#347b83);color:white;padding:28px;border-radius:18px;margin-bottom:25px}
+.welcome h2{font-size:23px;margin-bottom:8px}
+.welcome p{color:#d7e9e9;font-size:14px}
+.overdue-alert{display:none;margin-bottom:20px;padding:16px 20px;border-radius:14px;background:#fff0f0;border:1px solid #ffd6d6;color:#a62d2d;font-family:'Cairo',sans-serif;cursor:pointer}
+.overdue-alert button{font-family:Cairo,sans-serif;background:#b83232;color:white;border:none;padding:9px 15px;border-radius:8px;margin-right:10px;cursor:pointer}
+.stats,.reports-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:28px}
+.stat-card,.report-card{background:white;padding:22px;border-radius:15px;border:1px solid #edf0f4;box-shadow:0 3px 15px #00000006}
+.stat-card .icon,.report-icon{font-size:25px;margin-bottom:12px}
+.stat-card h3,.report-card h3{font-size:13px;color:#8995a5;font-weight:600}
+.stat-card strong,.report-card strong{display:block;font-size:28px;color:#173b50;margin-top:8px}
+.report-card small{display:block;color:#9aa5b0;font-size:11px;margin-top:5px}
+.section,.chart-section{background:white;border-radius:16px;padding:22px;margin-bottom:25px;box-shadow:0 3px 15px #00000006;overflow-x:auto}
+.section-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:10px}
+.section-header h2,.chart-title{font-size:17px;color:#173b50}
+.section-header a{color:#348b87;text-decoration:none;font-size:13px;font-weight:700}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th{background:#f3f7f8;color:#58717d;font-size:12px;padding:14px;text-align:right;white-space:nowrap}
+td{padding:14px;border-bottom:1px solid #edf0f4;font-size:13px;color:#526170}
+.empty{text-align:center;padding:30px;color:#a0aab5}
+.followup-link{color:#348b87;text-decoration:none;font-weight:700}
+.followup-link:hover{text-decoration:underline}
+.followup-overdue{background:#fff0f0}
+.followup-today{background:#fff8e6}
+.followup-upcoming{background:#eef6ff}
+.followup-status{display:inline-block;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700;white-space:nowrap}
+.status-overdue{background:#ffe0e0;color:#b83232}
+.status-today{background:#ffedc2;color:#986300}
+.status-upcoming{background:#dcecff;color:#2761a5}
+.quick-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.action-card{background:#f5f9fa;padding:20px;border-radius:13px;text-decoration:none;color:#28586b;font-weight:700;text-align:center;transition:.3s}
+.action-card:hover{background:#e7f2f1;transform:translateY(-3px)}
+.action-card span{display:block;font-size:25px;margin-bottom:8px}
+.chart-description{font-size:12px;color:#8995a5;margin:8px 0 22px}
+.chart-legend{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:20px;font-size:12px;color:#647383}
+.legend-item{display:flex;align-items:center;gap:7px}
+.legend-color{width:12px;height:12px;border-radius:4px}
+.chart-row{display:grid;grid-template-columns:75px 1fr;gap:12px;align-items:center;margin-bottom:18px}
+.chart-month{font-size:12px;color:#526170;font-weight:700}
+.chart-bars{display:flex;flex-direction:column;gap:7px}
+.bar-line{display:flex;align-items:center;gap:8px}
+.bar-track{height:12px;background:#f0f3f6;border-radius:20px;flex:1;overflow:hidden}
+.bar-fill{height:100%;border-radius:20px;transition:width .4s}
+.bar-patients{background:#348b87}
+.bar-visits{background:#e5a64b}
+.bar-value{width:25px;font-size:11px;color:#526170;text-align:left}
+footer{text-align:center;color:#9aa5b0;font-size:12px;padding:15px}
+@media(max-width:1100px){.reports-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.sidebar{width:210px}}
+@media(max-width:650px){
+.layout{display:block}.sidebar{width:100%;padding:15px}
+.logo{margin-bottom:15px}
+.sidebar a{display:inline-block;margin:3px;padding:9px 12px;font-size:12px}
+.sidebar-title{display:none}.main{padding:17px}
+.topbar{align-items:flex-start;flex-direction:column}
+.stats{gap:10px}.stat-card{padding:15px}.stat-card strong{font-size:23px}
+.reports-grid{gap:10px}.report-card{padding:14px}.report-card strong{font-size:23px}
+.quick-actions{grid-template-columns:1fr}.welcome h2{font-size:19px}
+.chart-row{grid-template-columns:60px 1fr}
+}
+</style>
+</head>
+
+<body>
+<div class="layout">
+
+<aside class="sidebar">
+    <div class="logo">AMANY <span>CLINIC</span></div>
+    <div class="sidebar-title">القائمة الرئيسية</div>
+    <a href="dashboard.html" class="active">🏠 لوحة التحكم</a>
+    <a href="patients.html">👥 المرضى</a>
+    <a href="appointments.html">📅 المواعيد</a>
+    <a href="index.html">🌐 الصفحة الرئيسية</a>
+    <div class="sidebar-title">إدارة العيادة</div>
+    <a href="patients.html">➕ تسجيل مريض جديد</a>
+</aside>
+
+<main class="main">
+
+<div class="topbar">
+    <div>
+        <h1>لوحة التحكم</h1>
+        <p id="currentDate"></p>
+    </div>
+    <div class="doctor-name">د. أماني منصور</div>
+</div>
+
+<div class="welcome">
+    <h2>أهلاً بك في Amany Clinic ❤️</h2>
+    <p>كل بيانات العيادة وملفات المرضى في مكان واحد</p>
+</div>
+<section class="section" id="backupSection">
+    <div class="section-header">
+        <h2>💾 النسخ الاحتياطي للعيادة</h2>
+    </div>
+
+    <p style="color:#8995a5;font-size:13px;margin-bottom:18px">
+        احتفظي بنسخة آمنة من بيانات المرضى والمواعيد والحجوزات.
+    </p>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <button onclick="exportClinicBackup()"
+        style="font-family:Cairo;background:#28586b;color:white;border:0;padding:13px 18px;border-radius:10px;font-weight:bold;cursor:pointer">
+            📥 تنزيل نسخة احتياطية
+        </button>
+
+        <button onclick="document.getElementById('backupFile').click()"
+        style="font-family:Cairo;background:#e8f5f3;color:#287e76;border:0;padding:13px 18px;border-radius:10px;font-weight:bold;cursor:pointer">
+            📤 استعادة نسخة احتياطية
+        </button>
+
+        <input type="file" id="backupFile" accept=".json,application/json"
+        style="display:none" onchange="restoreClinicBackup(event)">
+    </div>
+
+    <p id="backupMessage" style="font-size:13px;margin-top:15px"></p>
+</section>
+<div id="overdueAlert" class="overdue-alert" role="button" tabindex="0"
+     onclick="scrollToFollowups()"
+     onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();scrollToFollowups()}">
+    <strong>⚠️ تنبيه: توجد متابعات متأخرة</strong>
+    <span id="overdueAlertText"></span>
+    <button onclick="event.stopPropagation();showOverdueFollowups()">عرض المتابعات المتأخرة</button>
+</div>
+
+<div class="stats">
+    <div class="stat-card"><div class="icon">👥</div><h3>إجمالي المرضى</h3><strong id="totalPatients">0</strong></div>
+    <div class="stat-card"><div class="icon">📅</div><h3>مواعيد اليوم</h3><strong id="todayAppointments">0</strong></div>
+    <div class="stat-card"><div class="icon">🔔</div><h3>المتابعات المستحقة</h3><strong id="totalFollowups">0</strong></div>
+    <div class="stat-card"><div class="icon">📝</div><h3>طلبات الحجز الجديدة</h3><strong id="newBookings">0</strong></div>
+</div>
+
+<section class="section">
+    <div class="section-header">
+        <h2>📊 تقارير وإحصائيات العيادة</h2>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <span id="reportMonth" style="font-size:12px;color:#8995a5"></span>
+    <button onclick="printMonthlyReport()"
+    style="font-family:Cairo,sans-serif;background:#28586b;color:white;border:none;padding:10px 16px;border-radius:9px;cursor:pointer;font-weight:bold">
+        🖨️ طباعة التقرير الشهري
+    </button>
+</div>
+    </div>
+    <div class="reports-grid">
+        <div class="report-card"><div class="report-icon">🆕</div><h3>مرضى جدد هذا الشهر</h3><strong id="monthlyPatients">0</strong><small>حسب تاريخ تسجيل المريض</small></div>
+        <div class="report-card"><div class="report-icon">🩺</div><h3>زيارات هذا الشهر</h3><strong id="monthlyVisits">0</strong><small>حسب تاريخ الزيارة الطبية</small></div>
+        <div class="report-card"><div class="report-icon">✅</div><h3>مواعيد مكتملة</h3><strong id="completedAppointments">0</strong><small>خلال الشهر الحالي</small></div>
+        <div class="report-card"><div class="report-icon">❌</div><h3>مواعيد ملغاة</h3><strong id="cancelledAppointments">0</strong><small>خلال الشهر الحالي</small></div>
+    </div>
+</section>
+
+<section class="chart-section">
+    <h2 class="chart-title">📈 نشاط العيادة خلال آخر 6 شهور</h2>
+    <p class="chart-description">مقارنة بين المرضى الجدد والزيارات الطبية المسجلة كل شهر</p>
+    <div class="chart-legend">
+        <div class="legend-item"><span class="legend-color" style="background:#348b87"></span>مرضى جدد</div>
+        <div class="legend-item"><span class="legend-color" style="background:#e5a64b"></span>زيارات طبية</div>
+    </div>
+    <div id="monthlyChart"><p class="empty">جاري تحميل الرسم البياني...</p></div>
+</section>
+
+<section class="section">
+    <div class="section-header"><h2>📅 مواعيد اليوم</h2><a href="appointments.html">إدارة المواعيد</a></div>
+    <table>
+        <thead><tr><th>اسم المريض</th><th>رقم الهاتف</th><th>الساعة</th><th>الشكوى</th><th>الحالة</th></tr></thead>
+        <tbody id="appointmentsTable"><tr><td colspan="5" class="empty">جاري تحميل المواعيد...</td></tr></tbody>
+    </table>
+</section>
+
+<section class="section" id="followupsSection">
+    <div class="section-header"><h2>🔔 متابعة المرضى</h2><a href="patients.html">ملفات المرضى</a></div>
+    <div style="margin-bottom:15px">
+        <select id="followupFilter" onchange="filterFollowups()" style="font-family:Cairo,sans-serif;padding:10px 15px;border:1px solid #dce5ec;border-radius:10px;background:#fff;color:#28586b;width:220px;max-width:100%">
+            <option value="all">كل المتابعات</option>
+            <option value="overdue">المتابعات المتأخرة</option>
+            <option value="today">متابعات اليوم</option>
+            <option value="upcoming">المتابعات القادمة</option>
+        </select>
+    </div>
+    <div style="margin-bottom:15px">
+        <input type="text" id="followupSearch" oninput="filterFollowups()" placeholder="🔍 ابحث باسم المريض..."
+        style="font-family:Cairo,sans-serif;padding:10px 15px;border:1px solid #dce5ec;border-radius:10px;width:280px;max-width:100%">
+        <button onclick="printFollowups()" style="font-family:Cairo,sans-serif;background:#28586b;color:white;border:none;padding:10px 18px;border-radius:10px;margin:10px 5px;cursor:pointer;font-weight:bold">🖨️ طباعة تقرير المتابعات</button>
+    </div>
+    <table>
+        <thead><tr><th>اسم المريض</th><th>رقم الهاتف</th><th>موعد المتابعة</th><th>الشكوى</th><th>الحالة</th><th>الملف الطبي</th></tr></thead>
+        <tbody id="followupsTable"><tr><td colspan="6" class="empty">جاري تحميل المتابعات...</td></tr></tbody>
+    </table>
+</section>
+
+<section class="section">
+    <div class="section-header"><h2>👥 أحدث المرضى المسجلين</h2><a href="patients.html">عرض كل المرضى</a></div>
+    <table>
+        <thead><tr><th>اسم المريض</th><th>رقم الهاتف</th><th>تاريخ التسجيل</th><th>الملف الطبي</th></tr></thead>
+        <tbody id="latestPatientsTable"><tr><td colspan="4" class="empty">جاري تحميل المرضى...</td></tr></tbody>
+    </table>
+</section>
+
+<section class="section">
+    <div class="section-header"><h2>⚡ الوصول السريع</h2></div>
+    <div class="quick-actions">
+        <a href="patients.html" class="action-card"><span>➕</span>تسجيل مريض جديد</a>
+        <a href="patients.html" class="action-card"><span>👥</span>قائمة المرضى</a>
+        <a href="appointments.html" class="action-card"><span>📅</span>إدارة المواعيد</a>
+    </div>
+</section>
+
+<footer>جميع الحقوق محفوظة © Amany Clinic</footer>
+</main>
+</div>
+
+<script>
+/* قراءة البيانات فقط، بدون حذف أو تعديل */
+function getPatients(){
+    try{
+        const data=JSON.parse(localStorage.getItem("clinicPatients"));
+        return Array.isArray(data)?data:[];
+    }catch(error){console.error(error);return [];}
+}
+
+function getAppointments(){
+    try{
+        const data=JSON.parse(localStorage.getItem("clinicAppointments"));
+        return Array.isArray(data)?data:[];
+    }catch(error){console.error(error);return [];}
+}
+
+function getBookings(){
+    try{
+        const data=JSON.parse(localStorage.getItem("clinicBookings"));
+        return Array.isArray(data)?data:[];
+    }catch(error){console.error(error);return [];}
+}
+
+function escapeHTML(value){
+    return String(value??"").replace(/[&<>"']/g,function(char){
+        return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char];
+    });
+}
+
+function parseLocalDate(value){
+    if(!value)return null;
+    let date;
+    if(typeof value==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(value)){
+        date=new Date(value+"T00:00:00");
+    }else{
+        date=new Date(value);
+    }
+    return isNaN(date.getTime())?null:date;
+}
+
+function isSameMonth(value,year,month){
+    const date=parseLocalDate(value);
+    return !!date&&date.getFullYear()===year&&date.getMonth()===month;
+}
+
+function getToday(){
+    const now=new Date();
+    return now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+}
+
+function showDate(){
+    const element=document.getElementById("currentDate");
+    if(element){
+        element.textContent=new Date().toLocaleDateString("ar-EG",{
+            weekday:"long",year:"numeric",month:"long",day:"numeric"
+        });
+    }
+}
+
+function createProfileLink(patient){
+    return "patient-profile.html?id="+encodeURIComponent(patient.id);
+}
+
+/* أحدث المرضى */
+function displayLatestPatients(patients){
+    const table=document.getElementById("latestPatientsTable");
+    if(!table)return;
+
+    if(!patients.length){
+        table.innerHTML='<tr><td colspan="4" class="empty">لا يوجد مرضى مسجلون حتى الآن</td></tr>';
+        return;
+    }
+
+    const latest=[...patients].sort(function(a,b){
+        return (parseLocalDate(b.createdAt)?.getTime()||0)-(parseLocalDate(a.createdAt)?.getTime()||0);
+    }).slice(0,5);
+
+    table.innerHTML=latest.map(function(patient){
+        const date=parseLocalDate(patient.createdAt);
+        return `<tr>
+            <td>${escapeHTML(patient.name||"بدون اسم")}</td>
+            <td>${escapeHTML(patient.phone||"—")}</td>
+            <td>${date?date.toLocaleDateString("ar-EG"):"—"}</td>
+            <td><a class="followup-link" href="${createProfileLink(patient)}">عرض الملف</a></td>
+        </tr>`;
+    }).join("");
+}
+
+/* مواعيد اليوم */
+function displayTodayAppointments(appointments){
+    const table=document.getElementById("appointmentsTable");
+    if(!table)return;
+
+    const today=appointments.filter(function(item){
+        return item.date===getToday();
+    });
+
+    if(!today.length){
+        table.innerHTML='<tr><td colspan="5" class="empty">لا توجد مواعيد مسجلة اليوم</td></tr>';
+        return;
+    }
+
+    table.innerHTML=today.map(function(item){
+        return `<tr>
+            <td>${escapeHTML(item.patientName||"—")}</td>
+            <td>${escapeHTML(item.phone||"—")}</td>
+            <td>${escapeHTML(item.time||"—")}</td>
+            <td>${escapeHTML(item.reason||"—")}</td>
+            <td>${escapeHTML(item.status||"قيد الانتظار")}</td>
+        </tr>`;
+    }).join("");
+}
+
+/* تجهيز المتابعات */
+let allFollowups=[];
+
+function prepareFollowups(patients){
+    const today=parseLocalDate(getToday());
+    allFollowups=[];
+
+    patients.forEach(function(patient){
+        const visits=Array.isArray(patient.visits)?patient.visits:[];
+        visits.forEach(function(visit){
+            if(!visit.nextVisit)return;
+
+            const nextDate=parseLocalDate(visit.nextVisit);
+            if(!nextDate)return;
+
+            const difference=Math.round((nextDate.getTime()-today.getTime())/86400000);
+            let status="";
+
+            if(difference<0)status="overdue";
+            else if(difference===0)status="today";
+            else if(difference<=7)status="upcoming";
+            else return;
+
+            allFollowups.push({
+                patient:patient,
+                visit:visit,
+                date:nextDate,
+                status:status
+            });
+        });
+    });
+
+    allFollowups.sort(function(a,b){return a.date-b.date;});
+}
+
+/* البحث والتصفية */
+function filterFollowups(){
+    const table=document.getElementById("followupsTable");
+    const filter=document.getElementById("followupFilter");
+    const search=document.getElementById("followupSearch");
+    if(!table||!filter||!search)return;
+
+    const selected=filter.value;
+    const searchText=search.value.trim().toLowerCase();
+
+    const results=allFollowups.filter(function(item){
+        const name=String(item.patient.name||"").toLowerCase();
+        return (selected==="all"||item.status===selected)&&name.includes(searchText);
+    });
+
+    if(!results.length){
+        table.innerHTML='<tr><td colspan="6" class="empty">لا توجد متابعات مطابقة</td></tr>';
+        return;
+    }
+
+    table.innerHTML=results.map(function(item){
+        let statusText,rowClass,badgeClass;
+
+        if(item.status==="overdue"){
+            statusText="متأخرة";rowClass="followup-overdue";badgeClass="status-overdue";
+        }else if(item.status==="today"){
+            statusText="اليوم";rowClass="followup-today";badgeClass="status-today";
+        }else{
+            statusText="قادمة";rowClass="followup-upcoming";badgeClass="status-upcoming";
+        }
+
+        return `<tr class="${rowClass}">
+            <td>${escapeHTML(item.patient.name||"—")}</td>
+            <td>${escapeHTML(item.patient.phone||"—")}</td>
+            <td>${item.date.toLocaleDateString("ar-EG")}</td>
+            <td>${escapeHTML(item.visit.complaint||"—")}</td>
+            <td><span class="followup-status ${badgeClass}">${statusText}</span></td>
+            <td><a class="followup-link" href="${createProfileLink(item.patient)}">عرض الملف</a></td>
+        </tr>`;
+    }).join("");
+}
+
+function scrollToFollowups(){
+    const section=document.getElementById("followupsSection");
+    if(section)section.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+function showOverdueFollowups(){
+    document.getElementById("followupFilter").value="overdue";
+    document.getElementById("followupSearch").value="";
+    filterFollowups();
+    scrollToFollowups();
+}
+
+/* طباعة تقرير المتابعات */
+function printFollowups(){
+    const selected=document.getElementById("followupFilter").value;
+    const searchText=document.getElementById("followupSearch").value.trim().toLowerCase();
+
+    const results=allFollowups.filter(function(item){
+        const name=String(item.patient.name||"").toLowerCase();
+        return (selected==="all"||item.status===selected)&&name.includes(searchText);
+    });
+
+    const printWindow=window.open("","_blank");
+    if(!printWindow){
+        alert("يرجى السماح بفتح النوافذ المنبثقة للطباعة");
+        return;
+    }
+
+    const rows=results.map(function(item){
+        const status=item.status==="overdue"?"متأخرة":item.status==="today"?"اليوم":"قادمة";
+        return `<tr>
+            <td>${escapeHTML(item.patient.name||"—")}</td>
+            <td>${escapeHTML(item.patient.phone||"—")}</td>
+            <td>${item.date.toLocaleDateString("ar-EG")}</td>
+            <td>${escapeHTML(item.visit.complaint||"—")}</td>
+            <td>${status}</td>
+        </tr>`;
+    }).join("");
+
+    printWindow.document.write(`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>تقرير المتابعات</title>
+    <style>body{font-family:Arial;padding:25px;direction:rtl}h2{color:#173b50}table{width:100%;border-collapse:collapse}th,td{border:1px solid #ddd;padding:12px;text-align:right}th{background:#edf3f5}</style>
+    </head><body><h2>تقرير متابعات المرضى - Amany Clinic</h2>
+    <p>تاريخ التقرير: ${new Date().toLocaleDateString("ar-EG")}</p>
+    <table><thead><tr><th>اسم المريض</th><th>رقم الهاتف</th><th>موعد المتابعة</th><th>الشكوى</th><th>الحالة</th></tr></thead>
+    <tbody>${rows||'<tr><td colspan="5">لا توجد متابعات</td></tr>'}</tbody></table>
+    <script>window.onload=function(){window.print();};<\/script>
+    </body></html>`);
+    printWindow.document.close();
+}
+
+/* التقارير والإحصائيات */
+function updateReports(patients,appointments){
+    const
+	now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+
+    // اسم الشهر الحالي
+    document.getElementById("reportMonth").textContent =
+        now.toLocaleDateString("ar-EG", {
+            month: "long",
+            year: "numeric"
+        });
+
+    // عدد المرضى الجدد هذا الشهر
+    const monthlyPatientsCount = patients.filter(function(patient) {
+        return isSameMonth(patient.createdAt, year, month);
+    }).length;
+
+    // عدد الزيارات الطبية هذا الشهر
+    let monthlyVisitsCount = 0;
+
+    patients.forEach(function(patient) {
+        const visits = Array.isArray(patient.visits) ? patient.visits : [];
+
+        visits.forEach(function(visit) {
+            if (isSameMonth(visit.visitDate, year, month)) {
+                monthlyVisitsCount++;
+            }
+        });
+    });
+
+    // المواعيد المكتملة والملغاة هذا الشهر
+    const completedCount = appointments.filter(function(item) {
+        return isSameMonth(item.date, year, month) &&
+            item.status === "مكتمل";
+    }).length;
+
+    const cancelledCount = appointments.filter(function(item) {
+        return isSameMonth(item.date, year, month) &&
+            item.status === "ملغي";
+    }).length;
+
+    document.getElementById("monthlyPatients").textContent = monthlyPatientsCount;
+    document.getElementById("monthlyVisits").textContent = monthlyVisitsCount;
+    document.getElementById("completedAppointments").textContent = completedCount;
+    document.getElementById("cancelledAppointments").textContent = cancelledCount;
+
+    // تجهيز بيانات آخر 6 شهور
+    const monthlyData = [];
+
+    for (let i = 5; i >= 0; i--) {
+        const date = new Date(year, month - i, 1);
+        const targetYear = date.getFullYear();
+        const targetMonth = date.getMonth();
+
+        let patientsCount = 0;
+        let visitsCount = 0;
+
+        patients.forEach(function(patient) {
+            if (isSameMonth(patient.createdAt, targetYear, targetMonth)) {
+                patientsCount++;
+            }
+
+            const visits = Array.isArray(patient.visits) ? patient.visits : [];
+
+            visits.forEach(function(visit) {
+                if (isSameMonth(visit.visitDate, targetYear, targetMonth)) {
+                    visitsCount++;
+                }
+            });
+        });
+
+        monthlyData.push({
+            month: date.toLocaleDateString("ar-EG", { month: "short" }),
+            patients: patientsCount,
+            visits: visitsCount
+        });
+    }
+
+    // رسم الرسم البياني
+    const chart = document.getElementById("monthlyChart");
+
+    const maxValue = Math.max(
+        1,
+        ...monthlyData.map(function(item) {
+            return Math.max(item.patients, item.visits);
+        })
+    );
+
+    chart.innerHTML = monthlyData.map(function(item) {
+        const patientsWidth = (item.patients / maxValue) * 100;
+        const visitsWidth = (item.visits / maxValue) * 100;
+
+        return `
+            <div class="chart-row">
+                <div class="chart-month">${escapeHTML(item.month)}</div>
+
+                <div class="chart-bars">
+                    <div class="bar-line">
+                        <div class="bar-track">
+                            <div class="bar-fill bar-patients"
+                                 style="width:${patientsWidth}%"></div>
+                        </div>
+                        <span class="bar-value">${item.patients}</span>
+                    </div>
+
+                    <div class="bar-line">
+                        <div class="bar-track">
+                            <div class="bar-fill bar-visits"
+                                 style="width:${visitsWidth}%"></div>
+                        </div>
+                        <span class="bar-value">${item.visits}</span>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+/* طباعة التقرير الشهري */
+function printMonthlyReport() {
+    const patients = getPatients();
+    const appointments = getAppointments();
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = now.getMonth();
+
+    const monthName = now.toLocaleDateString("ar-EG", {
+        month: "long",
+        year: "numeric"
+    });
+
+    let visits = [];
+
+    patients.forEach(function(patient) {
+        const patientVisits = Array.isArray(patient.visits)
+            ? patient.visits : [];
+
+        patientVisits.forEach(function(visit) {
+            if (isSameMonth(visit.visitDate, year, month)) {
+                visits.push({
+                    patientName: patient.name || "بدون اسم",
+                    date: visit.visitDate,
+                    complaint: visit.complaint || "—",
+                    diagnosis: visit.diagnosis || "—",
+                    treatment: visit.treatment || "—"
+                });
+            }
+        });
+    });
+
+    const newPatients = patients.filter(function(patient) {
+        return isSameMonth(patient.createdAt, year, month);
+    });
+
+    const monthlyAppointments = appointments.filter(function(item) {
+        return isSameMonth(item.date, year, month);
+    });
+
+    const completed = monthlyAppointments.filter(function(item) {
+        return item.status === "مكتمل";
+    });
+
+    const cancelled = monthlyAppointments.filter(function(item) {
+        return item.status === "ملغي";
+    });
+
+    const safe = escapeHTML;
+
+    const visitRows = visits.map(function(visit) {
+        return `<tr>
+            <td>${safe(visit.patientName)}</td>
+            <td>${safe(visit.date)}</td>
+            <td>${safe(visit.complaint)}</td>
+            <td>${safe(visit.diagnosis)}</td>
+            <td>${safe(visit.treatment)}</td>
+        </tr>`;
+    }).join("");
+
+    const appointmentRows = monthlyAppointments.map(function(item) {
+        return `<tr>
+            <td>${safe(item.patientName || "—")}</td>
+            <td>${safe(item.date || "—")}</td>
+            <td>${safe(item.time || "—")}</td>
+            <td>${safe(item.reason || "—")}</td>
+            <td>${safe(item.status || "قيد الانتظار")}</td>
+        </tr>`;
+    }).join("");
+
+    const printWindow = window.open("", "_blank");
+
+    if (!printWindow) {
+        alert("يرجى السماح بفتح النوافذ المنبثقة للطباعة");
+        return;
+    }
+
+    printWindow.document.write(`
+        <!DOCTYPE html>
+        <html lang="ar" dir="rtl">
+        <head>
+            <meta charset="UTF-8">
+            <title>التقرير الشهري - Amany Clinic</title>
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    direction: rtl;
+                    padding: 25px;
+                    color: #263449;
+                }
+                h1, h2 { color: #173b50; }
+                .header {
+                    text-align: center;
+                    border-bottom: 2px solid #28586b;
+                    padding-bottom: 15px;
+                    margin-bottom: 25px;
+                }
+                .stats {
+                    display: grid;
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 12px;
+                    margin-bottom: 25px;
+                }
+                .card {
+                    border: 1px solid #dce5ec;
+                    border-radius: 10px;
+                    padding: 15px;
+                }
+                .card strong {
+                    display: block;
+                    font-size: 25px;
+                    color: #28586b;
+                    margin-top: 8px;
+                }
+                table {
+                    width: 100%;
+                    border-collapse: collapse;
+                    margin: 15px 0 25px;
+                }
+                th, td {
+                    border: 1px solid #ddd;
+                    padding: 9px;
+                    text-align: right;
+                    font-size: 12px;
+                }
+                th { background: #edf3f5; }
+                .empty { text-align: center; }
+                footer {
+                    text-align: center;
+                    margin-top: 30px;
+                    color: #777;
+                    font-size: 12px;
+                }
+                @media print {
+                    body { padding: 10px; }
+                    button { display: none; }
+                }
+            </style>
+        </head>
+        <body>
+            <div class="header">
+                <h1>AMANY CLINIC</h1>
+                <h2>التقرير الشهري للعيادة</h2>
+                <p>${safe(monthName)}</p>
+                <p>تاريخ إعداد التقرير: ${now.toLocaleDateString("ar-EG")}</p>
+            </div>
+
+            <h2>ملخص الإحصائيات</h2>
+            <div class="stats">
+                <div class="card">المرضى الجدد
+                    <strong>${newPatients.length}</strong>
+                </div>
+                <div class="card">الزيارات الطبية
+                    <strong>${visits.length}</strong>
+                </div>
+                <div class="card">المواعيد المكتملة
+                    <strong>${completed.length}</strong>
+                </div>
+                <div class="card">المواعيد الملغاة
+                    <strong>${cancelled.length}</strong>
+                </div>
+            </div>
+
+            <h2>تفاصيل الزيارات الطبية</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>اسم المريض</th>
+                        <th>التاريخ</th>
+                        <th>الشكوى</th>
+                        <th>التشخيص</th>
+                        <th>العلاج</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${visitRows || '<tr><td colspan="5" class="empty">لا توجد زيارات هذا الشهر</td></tr>'}
+                </tbody>
+            </table>
+
+            <h2>تفاصيل المواعيد</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>اسم المريض</th>
+                        <th>التاريخ</th>
+                        <th>الساعة</th>
+                        <th>الشكوى</th>
+                        <th>الحالة</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    ${appointmentRows || '<tr><td colspan="5" class="empty">لا توجد مواعيد هذا الشهر</td></tr>'}
+                </tbody>
+            </table>
+
+            <footer>جميع الحقوق محفوظة © Amany Clinic</footer>
+            <script>
+                window.onload = function() {
+                    window.print();
+                };
+            <\/script>
+        </body>
+        </html>
+    `);
+
+    printWindow.document.close();
+}
+/* ==============================
+   نظام النسخ الاحتياطي والاستعادة
+============================== */
+
+const BACKUP_KEYS = [
+    "clinicPatients",
+    "clinicAppointments",
+    "clinicBookings"
+];
+
+function showBackupMessage(message, success) {
+    const element = document.getElementById("backupMessage");
+    if (!element) return;
+
+    element.textContent = message;
+    element.style.color = success ? "#16834b" : "#b83232";
+}
+
+function exportClinicBackup() {
+    try {
+        const backup = {
+            app: "Amany Clinic",
+            version: 1,
+            createdAt: new Date().toISOString(),
+            data: {}
+        };
+
+        BACKUP_KEYS.forEach(function(key) {
+            const raw = localStorage.getItem(key);
+
+            if (raw === null) {
+                backup.data[key] = [];
+                return;
+            }
+
+            const parsed = JSON.parse(raw);
+
+            if (!Array.isArray(parsed)) {
+                throw new Error("بيانات غير صالحة في " + key);
+            }
+
+            backup.data[key] = parsed;
+        });
+
+        const file = new Blob(
+            [JSON.stringify(backup, null, 2)],
+            { type: "application/json;charset=utf-8" }
+        );
+
+        const url = URL.createObjectURL(file);
+        const link = document.createElement("a");
+
+        const date = new Date().toISOString().slice(0, 10);
+
+        link.href = url;
+        link.download = "Amany-Clinic-Backup-" + date + ".json";
+
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+
+        setTimeout(function() {
+            URL.revokeObjectURL(url);
+        }, 1000);
+
+        showBackupMessage(
+            "تم إنشاء النسخة الاحتياطية بنجاح. احتفظي بالملف في مكان آمن.",
+            true
+        );
+
+    } catch (error) {
+        console.error(error);
+        showBackupMessage(
+            "تعذر إنشاء النسخة الاحتياطية. لم يتم تغيير أي بيانات.",
+            false
+        );
+    }
+}
+
+/* دمج السجلات دون تكرار */
+function mergeBackupRecords(current, incoming, nestedKeys) {
+    const result = current.slice();
+
+    incoming.forEach(function(item) {
+        if (!item || typeof item !== "object") return;
+
+        let index = -1;
+
+        if (item.id !== undefined && item.id !== null) {
+            index = result.findIndex(function(existing) {
+                return existing &&
+                    existing.id !== undefined &&
+                    String(existing.id) === String(item.id);
+            });
+        } else {
+            index = result.findIndex(function(existing) {
+                return existing &&
+                    JSON.stringify(existing) === JSON.stringify(item);
+            });
+        }
+
+        if (index === -1) {
+            result.push(item);
+            return;
+        }
+
+        const existing = result[index];
+        const merged = Object.assign({}, existing, item);
+
+        nestedKeys.forEach(function(key) {
+            if (Array.isArray(existing[key]) &&
+                Array.isArray(item[key])) {
+
+                merged[key] = mergeBackupRecords(
+                    existing[key],
+                    item[key],
+                    []
+                );
+            }
+        });
+
+        result[index] = merged;
+    });
+
+    return result;
+}
+
+function restoreClinicBackup(event) {
+    const file = event.target.files &&
+                 event.target.files[0];
+
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = function() {
+        let backup;
+
+        try {
+            backup = JSON.parse(reader.result);
+
+            if (
+                !backup ||
+                backup.app !== "Amany Clinic" ||
+                !backup.data ||
+                typeof backup.data !== "object"
+            ) {
+                throw new Error("ملف النسخة الاحتياطية غير صالح");
+            }
+
+            BACKUP_KEYS.forEach(function(key) {
+                if (!Array.isArray(backup.data[key])) {
+                    throw new Error("بيانات غير مكتملة: " + key);
+                }
+            });
+
+        } catch (error) {
+            showBackupMessage(
+                "الملف غير صالح أو لا يخص Amany Clinic.",
+                false
+            );
+            event.target.value = "";
+            return;
+        }
+
+        const confirmed = confirm(
+            "تم التعرف على النسخة الاحتياطية.\n\n" +
+            "سيتم دمج بياناتها مع البيانات الموجودة حاليًا، " +
+            "مع الاحتفاظ بالسجلات الحالية وعدم حذفها.\n\n" +
+            "هل تريدين المتابعة؟"
+        );
+
+        if (!confirmed) {
+            event.target.value = "";
+            return;
+        }
+
+        const oldValues = {};
+
+        try {
+            BACKUP_KEYS.forEach(function(key) {
+                oldValues[key] = localStorage.getItem(key);
+            });
+
+            const patientsNow = JSON.parse(
+                oldValues.clinicPatients || "[]"
+            );
+
+            const appointmentsNow = JSON.parse(
+                oldValues.clinicAppointments || "[]"
+            );
+
+            const bookingsNow = JSON.parse(
+                oldValues.clinicBookings || "[]"
+            );
+
+            if (
+                !Array.isArray(patientsNow) ||
+                !Array.isArray(appointmentsNow) ||
+                !Array.isArray(bookingsNow)
+            ) {
+                throw new Error("البيانات الحالية غير صالحة");
+            }
+
+            const mergedPatients = mergeBackupRecords(
+                patientsNow,
+                backup.data.clinicPatients,
+                ["visits", "labs", "medications"]
+            );
+
+            const mergedAppointments = mergeBackupRecords(
+                appointmentsNow,
+                backup.data.clinicAppointments,
+                []
+            );
+
+            const mergedBookings = mergeBackupRecords(
+                bookingsNow,
+                backup.data.clinicBookings,
+                []
+            );
+
+            const newValues = {
+                clinicPatients: JSON.stringify(mergedPatients),
+                clinicAppointments: JSON.stringify(mergedAppointments),
+                clinicBookings: JSON.stringify(mergedBookings)
+            };
+
+            BACKUP_KEYS.forEach(function(key) {
+                localStorage.setItem(key, newValues[key]);
+            });
+
+            showBackupMessage(
+                "تمت استعادة ودمج النسخة الاحتياطية بنجاح.",
+                true
+            );
+
+            updateDashboard();
+
+        } catch (error) {
+            console.error(error);
+
+            /* محاولة إعادة القيم السابقة إذا فشلت العملية */
+            BACKUP_KEYS.forEach(function(key) {
+                try {
+                    if (oldValues[key] === null ||
+                        oldValues[key] === undefined) {
+                        localStorage.removeItem(key);
+                    } else {
+                        localStorage.setItem(key, oldValues[key]);
+                    }
+                } catch (rollbackError) {
+                    console.error(rollbackError);
+                }
+            });
+
+            showBackupMessage(
+                "تعذرت الاستعادة. تمت محاولة إعادة البيانات السابقة.",
+                false
+            );
+        }
+
+        event.target.value = "";
+    };
+
+    reader.onerror = function() {
+        showBackupMessage("تعذر قراءة الملف.", false);
+        event.target.value = "";
+    };
+
+    reader.readAsText(file);
+}
+/* تحديث لوحة التحكم بالكامل */
+function updateDashboard() {
+    const patients = getPatients();
+    const appointments = getAppointments();
+    const bookings = getBookings();
+
+    // إجمالي المرضى
+    document.getElementById("totalPatients").textContent = patients.length;
+
+    // مواعيد اليوم
+    const todayAppointments = appointments.filter(function(item) {
+        return item.date === getToday() &&
+            item.status !== "ملغي" &&
+            item.status !== "مكتمل";
+    });
+
+    document.getElementById("todayAppointments").textContent =
+        todayAppointments.length;
+
+    // طلبات الحجز الجديدة
+    document.getElementById("newBookings").textContent = bookings.length;
+
+    // المتابعات
+    prepareFollowups(patients);
+
+    const overdueCount = allFollowups.filter(function(item) {
+        return item.status === "overdue";
+    }).length;
+
+    const todayFollowupsCount = allFollowups.filter(function(item) {
+        return item.status === "today";
+    }).length;
+
+    document.getElementById("totalFollowups").textContent =
+        overdueCount + todayFollowupsCount;
+
+    // تنبيه المتابعات المتأخرة
+    const alertBox = document.getElementById("overdueAlert");
+    const alertText = document.getElementById("overdueAlertText");
+
+    if (overdueCount > 0) {
+        alertBox.style.display = "block";
+        alertText.textContent = " يوجد " + overdueCount + " متابعة متأخرة تحتاج إلى مراجعة.";
+    } else {
+        alertBox.style.display = "none";
+    }
+
+    // تحديث الجداول
+    displayTodayAppointments(appointments);
+    displayLatestPatients(patients);
+    filterFollowups();
+
+    // تحديث التقارير والرسم البياني
+    updateReports(patients, appointments);
+}
+
+/* تشغيل لوحة التحكم عند فتح الصفحة */
+showDate();
+updateDashboard();
+
+window.addEventListener("pageshow", function() {
+    showDate();
+    updateDashboard();
+});
+</script>
+
+</body>
+</html>

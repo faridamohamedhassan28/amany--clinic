@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إدارة المواعيد - Amany Clinic</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Cairo',sans-serif;background:#f5f7fb;color:#263449}
+button,input,select{font-family:inherit}
+button{cursor:pointer}
+.topbar{background:#fff;padding:17px 5%;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 12px #172b4d0b}
+.logo{font-size:21px;font-weight:800;color:#263c5a}
+.logo span{color:#399b91}
+.topbar a{color:#399b91;text-decoration:none;font-weight:700}
+.container{max-width:1200px;margin:28px auto;padding:0 18px}
+.page-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:25px;color:#263c5a}
+.subtitle{color:#8491a5;font-size:13px;margin-top:4px}
+.primary-btn{border:0;background:#399b91;color:#fff;padding:11px 19px;border-radius:10px;font-weight:700}
+.primary-btn:hover{background:#287e76}
+.card{background:#fff;border-radius:15px;padding:20px;margin-bottom:20px;box-shadow:0 4px 18px #1b36500a}
+.section-title{font-size:17px;font-weight:800;color:#293e5c;margin-bottom:16px}
+.week-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:17px}
+.week-controls{display:flex;gap:8px;flex-wrap:wrap}
+.secondary-btn{border:1px solid #dce5ec;background:#fff;color:#42536b;padding:8px 13px;border-radius:8px;font-weight:700}
+.week-label{font-weight:800;color:#344b68;margin-bottom:14px}
+.week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+.day-box{border:1px solid #e5ebf1;border-radius:11px;padding:12px 5px;text-align:center;background:#fff;cursor:pointer;min-height:110px;overflow-wrap:anywhere;min-width:0}
+.day-box.active{background:#e8f5f3;border:2px solid #399b91}
+.day-name{font-size:12px;color:#8793a5}
+.day-number{font-size:21px;font-weight:800;margin:5px 0;color:#334a68}
+.day-count{font-size:11px;color:#399b91;font-weight:700}
+.today-tag{font-size:10px;color:#399b91;font-weight:800}
+.mini-appointment{display:block;width:100%;margin-top:7px;padding:7px 4px;border:0;border-radius:7px;background:#e8f5f3;color:#287e76;font-size:11px;font-weight:700;overflow-wrap:anywhere}
+.mini-time{display:block;font-size:10px;font-weight:500;margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.stat{background:#f6f9fb;border-radius:11px;padding:14px;text-align:center}
+.stat strong{display:block;font-size:23px;color:#399b91}
+.stat span{font-size:12px;color:#7b899b}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.toolbar input,.toolbar select{flex:1;min-width:150px}
+input,select{width:100%;padding:11px 12px;border:1px solid #dce4ec;border-radius:9px;background:#fff;color:#293b52;outline:none}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:900px}
+th,td{padding:13px 11px;text-align:right;border-bottom:1px solid #edf0f4;font-size:13px}
+th{background:#f7f9fb;color:#718096}
+.patient-link{color:#288e85;text-decoration:none;font-weight:800}
+.status{display:inline-block;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.status-confirmed{background:#e7f5ef;color:#27835d}
+.status-completed{background:#eaf0fb;color:#5275b7}
+.status-cancelled{background:#fff0ef;color:#c45c55}
+.action-btn{border:0;border-radius:7px;padding:6px 9px;margin-left:4px;font-size:11px;font-weight:700}
+.edit-btn{background:#edf3fc;color:#4b6eaa}
+.delete-btn{background:#fff0ef;color:#c45c55}
+.whatsapp-btn{background:#e5f7ed;color:#16834b}
+.reminder-opened{display:inline-block;background:#e5f7ed;color:#16834b;padding:5px 8px;border-radius:7px;font-size:10px;font-weight:700;margin-top:5px}
+.reminder-pending{display:inline-block;background:#f2f4f7;color:#8491a5;padding:5px 8px;border-radius:7px;font-size:10px;margin-top:5px}
+.empty{text-align:center;padding:30px;color:#8a96a7}
+.footer-note{font-size:11px;color:#9aa5b3;margin-top:15px}
+.modal{display:none;position:fixed;inset:0;background:#17243b88;z-index:10;align-items:center;justify-content:center;padding:15px}
+.modal.show{display:flex}
+.modal-content{background:#fff;border-radius:16px;padding:23px;width:100%;max-width:520px;max-height:90vh;overflow:auto}
+.modal-title{font-size:19px;font-weight:800;color:#293e5c;margin-bottom:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.form-group{margin-bottom:13px}
+.form-group.full{grid-column:1/-1}
+.form-group label{display:block;font-size:12px;font-weight:700;color:#64748b;margin-bottom:6px}
+.modal-actions{display:flex;gap:9px;margin-top:10px}
+.modal-actions button{flex:1}
+.cancel-btn{background:#eef1f5;color:#536176;border:0;border-radius:9px;padding:11px;font-weight:700}
+.message{padding:12px;border-radius:9px;margin-bottom:12px;font-size:13px;display:none}
+.message.error{display:block;background:#fff0ef;color:#b64e48}
+@media(max-width:700px){
+.container{margin:18px auto;padding:0 12px}
+h1{font-size:21px}
+.card{padding:14px}
+.week-grid{gap:4px}
+.day-box{padding:9px 2px;min-height:85px}
+.day-name{font-size:10px}
+.day-number{font-size:17px}
+.day-count{font-size:9px}
+.mini-appointment{font-size:9px;padding:5px 2px}
+.stats{gap:7px}
+.stat{padding:10px 4px}
+.stat strong{font-size:19px}
+.form-grid{grid-template-columns:1fr}
+.form-group.full{grid-column:auto}
+.week-controls{width:100%}
+.week-controls button{flex:1;padding:8px 5px;font-size:11px}
+}
+</style>
+</head>
+
+<body>
+<header class="topbar">
+<div class="logo">AMANY <span>CLINIC</span></div>
+<a href="dashboard.html">العودة للوحة التحكم ←</a>
+</header>
+
+<main class="container">
+<div class="page-heading">
+<div>
+<h1>إدارة المواعيد</h1>
+<p class="subtitle">تنظيم مواعيد المرضى ومتابعة الحجوزات</p>
+</div>
+<button class="primary-btn" id="addAppointmentBtn">+ إضافة موعد جديد</button>
+</div>
+
+<section class="card">
+<div class="week-header">
+<div class="section-title" style="margin:0">جدول الأسبوع</div>
+<div class="week-controls">
+<button class="secondary-btn" id="previousWeekButton">الأسبوع السابق</button>
+<button class="secondary-btn" id="todayButton">هذا الأسبوع</button>
+<button class="secondary-btn" id="nextWeekButton">الأسبوع التالي</button>
+</div>
+</div>
+<div class="week-label" id="weekLabel"></div>
+<div class="week-grid" id="weekGrid"></div>
+</section>
+
+<section class="stats">
+<div class="stat"><strong id="totalCount">0</strong><span>إجمالي المواعيد المعروضة</span></div>
+<div class="stat"><strong id="confirmedCount">0</strong><span>مواعيد مؤكدة</span></div>
+<div class="stat"><strong id="completedCount">0</strong><span>مواعيد مكتملة</span></div>
+</section>
+
+<section class="card">
+<div class="section-title">قائمة المواعيد</div>
+<div class="toolbar">
+<input type="search" id="searchInput" placeholder="ابحث باسم المريض أو رقم الهاتف">
+<select id="statusFilter">
+<option value="all">كل الحالات</option>
+<option value="مؤكد">مؤكد</option>
+<option value="مكتمل">مكتمل</option>
+<option value="ملغي">ملغي</option>
+</select>
+<button class="secondary-btn" id="allDatesButton">عرض كل المواعيد</button>
+</div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>اسم المريض</th>
+<th>رقم الهاتف</th>
+<th>التاريخ</th>
+<th>الساعة</th>
+<th>سبب الزيارة</th>
+<th>الحالة</th>
+<th>التذكير</th>
+<th>الإجراءات</th>
+</tr>
+</thead>
+<tbody id="appointmentsTable"></tbody>
+</table>
+</div>
+<p class="footer-note">اضغطي على اسم المريض لفتح ملفه الطبي.</p>
+</section>
+</main>
+
+<div class="modal" id="appointmentModal">
+<div class="modal-content">
+<div class="modal-title" id="modalTitle">إضافة موعد جديد</div>
+<div class="message" id="formMessage"></div>
+<form id="appointmentForm">
+<input type="hidden" id="appointmentId">
+<div class="form-grid">
+<div class="form-group full">
+<label for="patientSelect">اختاري المريض</label>
+<select id="patientSelect" required><option value="">اختاري المريض</option></select>
+</div>
+<div class="form-group">
+<label for="appointmentDate">تاريخ الموعد</label>
+<input type="date" id="appointmentDate" required>
+</div>
+<div class="form-group">
+<label for="appointmentTime">الساعة</label>
+<select id="appointmentTime" required><option value="">اختاري الساعة</option></select>
+</div>
+<div class="form-group full">
+<label for="appointmentReason">سبب الزيارة / الشكوى</label>
+<input type="text" id="appointmentReason" placeholder="مثال: متابعة ضغط الدم">
+</div>
+<div class="form-group full">
+<label for="appointmentStatus">حالة الموعد</label>
+<select id="appointmentStatus">
+<option value="مؤكد">مؤكد</option>
+<option value="مكتمل">مكتمل</option>
+<option value="ملغي">ملغي</option>
+</select>
+</div>
+</div>
+<div class="modal-actions">
+<button type="submit" class="primary-btn" id="saveAppointmentBtn">حفظ الموعد</button>
+<button type="button" class="cancel-btn" id="closeModalBtn">إلغاء</button>
+</div>
+</form>
+</div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+var PATIENTS_KEY="clinicPatients";
+var APPOINTMENTS_KEY="clinicAppointments";
+var BOOKINGS_KEY="clinicBookings";
+
+var patients=[];
+var appointments=[];
+var currentWeekStart=getWeekStart(new Date());
+var selectedDate=getLocalDate(new Date());
+var showAllDates=false;
+
+function $(id){return document.getElementById(id);}
+
+function getLocalDate(date){
+return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0");
+}
+
+function parseLocalDate(value){
+var p=String(value||"").split("-").map(Number);
+if(p.length!==3||!p[0]||!p[1]||!p[2])return new Date();
+return new Date(p[0],p[1]-1,p[2]);
+}
+
+function getWeekStart(date){
+var d=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+var day=d.getDay();
+d.setDate(d.getDate()+(day===0?-6:1-day));
+return d;
+}
+
+function formatDate(date){
+return date.toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"});
+}
+
+function readArray(key){
+try{
+var value=JSON.parse(localStorage.getItem(key)||"[]");
+return Array.isArray(value)?value:[];
+}catch(error){
+console.error("خطأ قراءة البيانات:",key,error);
+return [];
+}
+}
+
+/* قراءة البيانات من المصدرين بدون حذف أو تغيير */
+function loadData(){
+patients=readArray(PATIENTS_KEY);
+
+var mainAppointments=readArray(APPOINTMENTS_KEY);
+var bookings=readArray(BOOKINGS_KEY);
+
+appointments=mainAppointments.map(function(a){
+return Object.assign({},a,{_sourceKey:APPOINTMENTS_KEY});
+});
+
+bookings.forEach(function(b){
+var duplicate=appointments.some(function(a){
+if(a.id!=null&&b.id!=null)return String(a.id)===String(b.id);
+return a.date===b.date&&a.time===b.time&&
+String(a.phone||a.patientPhone||"")===String(b.phone||b.patientPhone||"")&&
+String(a.patientName||a.name||"")===String(b.patientName||b.name||"");
+});
+if(!duplicate){
+appointments.push(Object.assign({},b,{_sourceKey:BOOKINGS_KEY}));
+}
+});
+}
+
+function getPatientId(p){
+if(!p)return "";
+return p.id!==undefined&&p.id!==null?p.id:p.patientId;
+}
+
+function getPatientName(p){
+if(!p)return "مريض غير معروف";
+return p.name||p.fullName||p.patientName||p.patient||"مريض بدون اسم";
+}
+
+function getPatientPhone(p){
+if(!p)return "";
+return p.phone||p.phoneNumber||p.mobile||"";
+}
+
+function getAppointmentName(a){
+return a.patientName||a.name||a.fullName||getPatientName(getPatientById(a.patientId));
+}
+
+function getAppointmentPhone(a){
+return a.phone||a.patientPhone||a.phoneNumber||getPatientPhone(getPatientById(a.patientId));
+}
+
+function getAppointmentDate(a){
+return a.date||a.appointmentDate||"";
+}
+
+function getAppointmentTime(a){
+return a.time||a.appointmentTime||"";
+}
+
+function getPatientById(id){
+return patients.find(function(p){
+return p&&String(getPatientId(p))===String(id);
+});
+}
+
+function loadPatients(){
+var select=$("patientSelect");
+select.innerHTML='<option value="">اختاري المريض</option>';
+
+patients.forEach(function(p){
+if(!p)return;
+var option=document.createElement("option");
+option.value=getPatientId(p);
+option.textContent=getPatientName(p);
+select.appendChild(option);
+});
+}
+
+function renderWeek(){
+var grid=$("weekGrid");
+grid.innerHTML="";
+var names=["الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت","الأحد"];
+var end=new Date(currentWeekStart);
+end.setDate(end.getDate()+6);
+$("weekLabel").textContent=formatDate(currentWeekStart)+" - "+formatDate(end);
+
+for(var i=0;i<7;i++){
+var date=new Date(currentWeekStart);
+date.setDate(date.getDate()+i);
+var dateString=getLocalDate(date);
+
+var box=document.createElement("div");
+box.className="day-box";
+if(selectedDate===dateString&&!showAllDates)box.classList.add("active");
+
+var name=document.createElement("div");
+name.className="day-name";
+name.textContent=names[i];
+
+var number=document.createElement("div");
+number.className="day-number";
+number.textContent=date.getDate();
+
+var count=document.createElement("div");
+count.className="day-count";
+count.textContent="0 مواعيد";
+
+box.appendChild(name);
+box.appendChild(number);
+
+if(dateString===getLocalDate(new Date())){
+var today=document.createElement("div");
+today.className="today-tag";
+today.textContent="اليوم";
+box.appendChild(today);
+}
+
+box.appendChild(count);
+grid.appendChild(box);
+
+var dayAppointments=appointments.filter(function(a){
+return getAppointmentDate(a)===dateString&&a.status!=="ملغي";
+});
+
+count.textContent=dayAppointments.length+" مواعيد";
+
+dayAppointments.forEach(function(a){
+var item=document.createElement("button");
+item.type="button";
+item.className="mini-appointment";
+item.textContent=getAppointmentName(a);
+
+var time=document.createElement("span");
+time.className="mini-time";
+time.textContent=getAppointmentTime(a);
+item.appendChild(time);
+
+item.addEventListener("click",function(event){
+event.stopPropagation();
+editAppointment(a.id);
+});
+
+box.appendChild(item);
+});
+
+box.addEventListener("click",function(){
+selectedDate=dateString;
+showAllDates=false;
+$("allDatesButton").textContent="عرض كل المواعيد";
+renderWeek();
+renderAppointments();
+});
+}
+}
+
+function renderAppointments(){
+var tbody=$("appointmentsTable");
+tbody.innerHTML="";
+
+var search=$("searchInput").value.trim().toLowerCase();
+var status=$("statusFilter").value;
+
+var filtered=appointments.filter(function(a){
+var name=getAppointmentName(a);
+var phone=getAppointmentPhone(a);
+var date=getAppointmentDate(a);
+
+var matchesDate=showAllDates||date===selectedDate;
+var matchesSearch=String(name).toLowerCase().includes(search)||String(phone).toLowerCase().includes(search);
+var matchesStatus=status==="all"||(a.status||"مؤكد")===status;
+
+return matchesDate&&matchesSearch&&matchesStatus;
+});
+
+filtered.sort(function(a,b){
+return (getAppointmentDate(a)+" "+getAppointmentTime(a)).localeCompare(getAppointmentDate(b)+" "+getAppointmentTime(b));
+});
+
+$("totalCount").textContent=filtered.length;
+$("confirmedCount").textContent=filtered.filter(function(a){
+return (a.status||"مؤكد")==="مؤكد";
+}).length;
+$("completedCount").textContent=filtered.filter(function(a){
+return a.status==="مكتمل";
+}).length;
+
+if(!filtered.length){
+var tr=document.createElement("tr");
+var td=document.createElement("td");
+td.colSpan=8;
+td.className="empty";
+td.textContent="لا توجد مواعيد في هذا اليوم";
+tr.appendChild(td);
+tbody.appendChild(tr);
+return;
+}
+
+filtered.forEach(function(a){
+var tr=document.createElement("tr");
+
+var name=getAppointmentName(a);
+var phone=getAppointmentPhone(a);
+var date=getAppointmentDate(a);
+var time=getAppointmentTime(a);
+
+var nameCell=document.createElement("td");
+if(a.patientId){
+var link=document.createElement("a");
+link.className="patient-link";
+link.href="patient-profile.html?id="+encodeURIComponent(a.patientId);
+link.textContent=name;
+nameCell.appendChild(link);
+}else{
+nameCell.textContent=name;
+}
+
+var phoneCell=document.createElement("td");
+phoneCell.textContent=phone||"—";
+
+var dateCell=document.createElement("td");
+dateCell.textContent=date||"—";
+
+var timeCell=document.createElement("td");
+timeCell.textContent=time||"—";
+
+var reasonCell=document.createElement("td");
+reasonCell.textContent=a.reason||a.complaint||"—";
+
+var statusCell=document.createElement("td");
+var badge=document.createElement("span");
+badge.className="status "+(a.status==="مكتمل"?"status-completed":a.status==="ملغي"?"status-cancelled":"status-confirmed");
+badge.textContent=a.status||"مؤكد";
+statusCell.appendChild(badge);
+
+var reminderCell=document.createElement("td");
+var reminder=document.createElement("span");
+
+if(a.reminderPreparedAt){
+reminder.className="reminder-opened";
+reminder.textContent="تم فتح واتساب";
+}else{
+reminder.className="reminder-pending";
+reminder.textContent="لم يُفتح";
+}
+reminderCell.appendChild(reminder);
+
+var actionsCell=document.createElement("td");
+
+if((a.status||"مؤكد")==="مؤكد"){
+var whatsapp=document.createElement("button");
+whatsapp.type="button";
+whatsapp.className="action-btn whatsapp-btn";
+whatsapp.textContent="واتساب";
+whatsapp.addEventListener("click",function(){
+openWhatsAppReminder(a);
+});
+actionsCell.appendChild(whatsapp);
+}
+
+var edit=document.createElement("button");
+edit.type="button";
+edit.className="action-btn edit-btn";
+edit.textContent="تعديل";
+edit.addEventListener("click",function(){
+editAppointment(a.id);
+});
+
+var del=document.createElement("button");
+del.type="button";
+del.className="action-btn delete-btn";
+del.textContent="حذف";
+del.addEventListener("click",function(){
+deleteAppointment(a);
+});
+
+actionsCell.appendChild(edit);
+actionsCell.appendChild(del);
+
+[nameCell,phoneCell,dateCell,timeCell,reasonCell,statusCell,reminderCell,actionsCell].forEach(function(c){
+tr.appendChild(c);
+});
+
+tbody.appendChild(tr);
+});
+}
+
+function openWhatsAppReminder(a){
+var phone=String(getAppointmentPhone(a)).replace(/\D/g,"");
+
+if(phone.startsWith("00")){
+phone=phone.substring(2);
+}else if(phone.startsWith("0")){
+phone="20"+phone.substring(1);
+}else if(phone.length===10&&phone.startsWith("1")){
+phone="20"+phone;
+}
+
+if(phone.length<11||phone.length>15){
+alert("رقم هاتف المريض غير صحيح. راجعي رقم الهاتف.");
+return;
+}
+
+var message="مرحباً أ/ "+getAppointmentName(a)+" 🌸\n\n"+
+"نذكّركم بموعدكم في عيادة د. أماني منصور.\n\n"+
+"📅 التاريخ: "+formatDate(parseLocalDate(getAppointmentDate(a)))+"\n"+
+"🕒 الساعة: "+getAppointmentTime(a)+"\n\n"+
+"نسعد بزيارتكم ونتمنى لكم دوام الصحة والعافية ❤️";
+
+var whatsappWindow=window.open(
+"https://wa.me/"+phone+"?text="+encodeURIComponent(message),
+"_blank"
+);
+
+if(!whatsappWindow){
+alert("المتصفح منع فتح واتساب. اسمحي بالنوافذ المنبثقة وجربي مرة أخرى.");
+return;
+}
+
+/* تسجيل فتح واتساب فقط وليس إرسال الرسالة */
+var sourceKey=a._sourceKey||APPOINTMENTS_KEY;
+var original=readArray(sourceKey);
+var index=original.findIndex(function(item){
+return String(item.id)===String(a.id);
+});
+
+if(index!==-1){
+original[index].reminderPreparedAt=new Date().toISOString();
+localStorage.setItem(sourceKey,JSON.stringify(original));
+loadData();
+renderWeek();
+renderAppointments();
+}
+}
+
+function updateTimeOptions(selectedTime){
+var select=$("appointmentTime");
+var current=selectedTime||select.value;
+
+select.innerHTML='<option value="">اختاري الساعة</option>';
+
+var date=$("appointmentDate").value;
+if(!date)return;
+
+var day=parseLocalDate(date).getDay();
+var start=null;
+var end=null;
+
+/* مواعيد العيادة:
+   الأحد والأربعاء 2–5 مساءً
+   الاثنين والثلاثاء 5–8 مساءً
+*/
+if(day===0||day===3){
+start=14;
+end=17;
+}else if(day===1||day===2){
+start=17;
+end=20;
+}
+
+if(start===null){
+var option=document.createElement("option");
+option.disabled=true;
+option.textContent="لا توجد مواعيد في هذا اليوم";
+select.appendChild(option);
+return;
+}
+
+/* الحفاظ على نظام نصف الساعة */
+for(var hour=start;hour<end;hour++){
+for(var m=0;m<2;m++){
+var minute=m===0?"00":"30";
+var time=String(hour).padStart(2,"0")+":"+minute;
+
+var option=document.createElement("option");
+option.value=time;
+option.textContent=time;
+select.appendChild(option);
+}
+}
+
+if(current)select.value=current;
+}
+
+function openModal(){
+$("appointmentModal").classList.add("show");
+}
+
+function closeModal(){
+$("appointmentModal").classList.remove("show");
+$("appointmentForm").reset();
+$("appointmentId").value="";
+$("modalTitle").textContent="إضافة موعد جديد";
+$("saveAppointmentBtn").textContent="حفظ الموعد";
+$("formMessage").className="message";
+$("formMessage").textContent="";
+$("appointmentTime").innerHTML='<option value="">اختاري الساعة</option>';
+}
+
+function showMessage(message){
+$("formMessage").textContent=message;
+$("formMessage").className="message error";
+}
+
+function openNewAppointment(){
+loadData();
+loadPatients();
+closeModal();
+$("appointmentDate").value=selectedDate;
+updateTimeOptions();
+openModal();
+}
+
+function editAppointment(id){
+loadData();
+
+var a=appointments.find(function(x){
+return String(x.id)===String(id);
+});
+
+if(!a)return;
+
+loadPatients();
+closeModal();
+
+$("appointmentId").value=a.id;
+$("patientSelect").value=a.patientId||"";
+$("appointmentDate").value=getAppointmentDate(a);
+updateTimeOptions(getAppointmentTime(a));
+$("appointmentReason").value=a.reason||a.complaint||"";
+$("appointmentStatus").value=a.status||"مؤكد";
+$("modalTitle").textContent="تعديل الموعد";
+$("saveAppointmentBtn").textContent="حفظ التعديلات";
+openModal();
+}
+
+/* حفظ التعديل في نفس مصدر الموعد */
+function saveToSource(sourceKey,updated,id){
+var original=readArray(sourceKey);
+
+var index=original.findIndex(function(a){
+return String(a.id)===String(id);
+});
+
+if(index<0)return false;
+
+/* الحفاظ على وقت فتح التذكير إذا لم يتغير التاريخ أو الوقت */
+var old=original[index];
+if(old.date===updated.date&&old.time===updated.time){
+if(old.reminderPreparedAt){
+updated.reminderPreparedAt=old.reminderPreparedAt;
+}
+}
+
+original[index]=Object.assign({},old,updated);
+localStorage.setItem(sourceKey,JSON.stringify(original));
+return true;
+}
+
+function deleteAppointment(a){
+if(!confirm("هل أنتِ متأكدة من حذف هذا الموعد؟"))return;
+
+var sourceKey=a._sourceKey||APPOINTMENTS_KEY;
+var original=readArray(sourceKey);
+
+var updated=original.filter(function(item){
+return String(item.id)!==String(a.id);
+});
+
+if(updated.length===original.length){
+alert("لم يتم العثور على الموعد في مصدره الأصلي. لم يتم حذف أي بيانات.");
+return;
+}
+
+try{
+localStorage.setItem(sourceKey,JSON.stringify(updated));
+loadData();
+renderWeek();
+renderAppointments();
+}catch(error){
+alert("تعذر حذف الموعد. لم تكتمل العملية.");
+}
+}
+
+function handleFormSubmit(event){
+event.preventDefault();
+loadData();
+
+var id=$("appointmentId").value;
+var patientId=$("patientSelect").value;
+var patient=getPatientById(patientId);
+
+if(!patient){
+showMessage("اختاري المريض أولاً");
+return;
+}
+
+var date=$("appointmentDate").value;
+var time=$("appointmentTime").value;
+
+if(!date||!time){
+showMessage("اختاري تاريخ الموعد والساعة");
+return;
+}
+
+var existing=appointments.find(function(a){
+return String(a.id)===String(id);
+});
+
+var sourceKey=existing?(existing._sourceKey||APPOINTMENTS_KEY):APPOINTMENTS_KEY;
+
+var updated={
+id:existing?existing.id:Date.now().toString(),
+patientId:patientId,
+patientName:getPatientName(patient),
+phone:getPatientPhone(patient),
+date:date,
+time:time,
+reason:$("appointmentReason").value.trim(),
+status:$("appointmentStatus").value||"مؤكد"
+};
+
+try{
+if(existing){
+if(!saveToSource(sourceKey,updated,id)){
+showMessage("لم يتم العثور على الموعد الأصلي. لم يتم حفظ التعديل.");
+return;
+}
+}else{
+var original=readArray(APPOINTMENTS_KEY);
+original.push(updated);
+localStorage.setItem(APPOINTMENTS_KEY,JSON.stringify(original));
+}
+
+closeModal();
+loadData();
+renderWeek();
+renderAppointments();
+}catch(error){
+showMessage("تعذر حفظ الموعد. راجعي مساحة التخزين.");
+}
+}
+
+function changeWeek(direction){
+currentWeekStart.setDate(currentWeekStart.getDate()+direction*7);
+selectedDate=getLocalDate(currentWeekStart);
+showAllDates=false;
+$("allDatesButton").textContent="عرض كل المواعيد";
+renderWeek();
+renderAppointments();
+}
+
+function goToday(){
+currentWeekStart=getWeekStart(new Date());
+selectedDate=getLocalDate(new Date());
+showAllDates=false;
+$("allDatesButton").textContent="عرض كل المواعيد";
+renderWeek();
+renderAppointments();
+}
+
+function toggleAllDates(){
+showAllDates=!showAllDates;
+$("allDatesButton").textContent=showAllDates?"عرض مواعيد اليوم":"عرض كل المواعيد";
+renderWeek();
+renderAppointments();
+}
+
+function init(){
+loadData();
+loadPatients();
+
+$("addAppointmentBtn").addEventListener("click",openNewAppointment);
+$("closeModalBtn").addEventListener("click",closeModal);
+$("appointmentForm").addEventListener("submit",handleFormSubmit);
+$("appointmentDate").addEventListener("change",function(){
+updateTimeOptions();
+});
+$("previousWeekButton").addEventListener("click",function(){
+changeWeek(-1);
+});
+$("nextWeekButton").addEventListener("click",function(){
+changeWeek(1);
+});
+$("todayButton").addEventListener("click",goToday);
+$("allDatesButton").addEventListener("click",toggleAllDates);
+$("searchInput").addEventListener("input",renderAppointments);
+$("statusFilter").addEventListener("change",renderAppointments);
+
+renderWeek();
+renderAppointments();
+}
+
+document.addEventListener("DOMContentLoaded",init);
+})();
+</script>
+</body>
+</html>

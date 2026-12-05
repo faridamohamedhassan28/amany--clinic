@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17263F">
+  <title>Dr. Amany Mansour Clinic</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="#home" class="logo">DR. AMANY <span>MANSOUR</span></a>
+  <div class="nav-links">
+    <a href="#home" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+    <a href="#booking" data-ar="حجز موعد" data-en="Book Appointment">حجز موعد</a>
+    <a href="#login" data-ar="دخول الموظفين" data-en="Staff Login">دخول الموظفين</a>
+  </div>
+  <button class="lang-btn" type="button" onclick="changeLanguage()">English</button>
+</nav>
+
+<header class="hero" id="home">
+  <div class="doctor-image">
+    <img src="doctor-amany.jpg" alt="د. أماني منصور"
+      onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+    <div class="image-fallback">د. أماني منصور</div>
+  </div>
+
+  <div class="doctor-details">
+    <span class="tag" data-ar="مركز الكلى الطبي" data-en="Kidney Medical Center">مركز الكلى الطبي</span>
+    <h1 data-ar="د. أماني منصور" data-en="Dr. Amany Mansour">د. أماني منصور</h1>
+    <h2 data-ar="استشاري أمراض الباطنة والكلى" data-en="Consultant of Internal Medicine & Nephrology">استشاري أمراض الباطنة والكلى</h2>
+    <div class="gold-line"></div>
+
+    <div class="qualifications">
+      <h3 data-ar="المؤهلات العلمية" data-en="Professional Qualifications">المؤهلات العلمية</h3>
+      <p>✓ <span data-ar="الزمالة البريطانية في الباطنة" data-en="British Fellowship in Internal Medicine">الزمالة البريطانية في الباطنة</span></p>
+      <p>✓ <span data-ar="الزمالة المصرية في الباطنة وأمراض الكلى" data-en="Egyptian Fellowship in Internal Medicine & Nephrology">الزمالة المصرية في الباطنة وأمراض الكلى</span></p>
+    </div>
+
+    <a href="#booking" class="contact-btn" data-ar="احجزي موعدك الآن" data-en="Book Your Appointment">احجزي موعدك الآن</a>
+  </div>
+</header>
+
+<main>
+
+<section class="cards">
+
+  <article class="info-card">
+    <div class="card-icon">◷</div>
+    <h3 data-ar="مواعيد العيادة" data-en="Working Hours">مواعيد العيادة</h3>
+    <p data-ar="الأحد والأربعاء: 2 ظهرًا - 5 مساءً" data-en="Sunday & Wednesday: 2 PM - 5 PM">الأحد والأربعاء: 2 ظهرًا - 5 مساءً</p>
+    <p data-ar="الاثنين والثلاثاء: 5 مساءً - 8 مساءً" data-en="Monday & Tuesday: 5 PM - 8 PM">الاثنين والثلاثاء: 5 مساءً - 8 مساءً</p>
+  </article>
+
+  <article class="info-card">
+    <div class="card-icon">⌖</div>
+    <h3 data-ar="عنوان العيادة" data-en="Clinic Address">عنوان العيادة</h3>
+    <p data-ar="شارع شاكور - مول هندي - الدور الخامس - محطة الرمل - الإسكندرية" data-en="Shakour Street - Hindi Mall - 5th Floor - Raml Station - Alexandria">شارع شاكور - مول هندي - الدور الخامس - محطة الرمل - الإسكندرية</p>
+  </article>
+
+  <article class="info-card">
+    <div class="card-icon">☎</div>
+    <h3 data-ar="الحجز والاستعلام" data-en="Contact">الحجز والاستعلام</h3>
+    <p>01035503638</p>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px">
+      <a href="tel:01035503638" class="small-btn" data-ar="اتصال" data-en="Call">اتصال</a>
+      <a href="https://wa.me/201035503638" target="_blank" rel="noopener" class="small-btn" data-ar="واتساب الشخصي" data-en="Personal WhatsApp">واتساب الشخصي</a>
+      <a href="https://wa.me/201200118465" target="_blank" rel="noopener" class="small-btn" data-ar="واتساب العيادة" data-en="Clinic WhatsApp">واتساب العيادة</a>
+    </div>
+  </article>
+
+</section>
+
+<section class="content-section booking-section" id="booking">
+
+  <div class="section-heading">
+    <span>01</span>
+    <p class="eyebrow" data-ar="حجز ميعاد أونلاين" data-en="ONLINE APPOINTMENT BOOKING">حجز ميعاد أونلاين</p>
+    <h2 data-ar="اختاري ميعادك في دقيقة" data-en="Choose your appointment in a minute">اختاري ميعادك في دقيقة</h2>
+    <p data-ar="اختاري اليوم والساعة المناسبة، ثم اكتبي بياناتك لتسجيل طلب الحجز." data-en="Choose a suitable day and time, then enter your details to submit a booking request.">اختاري اليوم والساعة المناسبة، ثم اكتبي بياناتك لتسجيل طلب الحجز.</p>
+  </div>
+
+  <div class="booking-layout">
+
+    <div class="booking-step">
+      <div class="step-title">
+        <span>1</span>
+        <h3 data-ar="اختاري اليوم" data-en="Choose a day">اختاري اليوم</h3>
+      </div>
+      <p class="step-hint" data-ar="المواعيد المتاحة تظهر حسب جدول عمل العيادة." data-en="Available days follow the clinic's working schedule.">المواعيد المتاحة تظهر حسب جدول عمل العيادة.</p>
+      <div id="dayOptions" class="day-options"></div>
+    </div>
+
+    <div class="booking-step">
+      <div class="step-title">
+        <span>2</span>
+        <h3 data-ar="اختاري الساعة" data-en="Choose a time">اختاري الساعة</h3>
+      </div>
+      <p class="step-hint" id="timeHint" data-ar="اختاري يومًا أولًا لعرض المواعيد." data-en="Choose a day first to see available times.">اختاري يومًا أولًا لعرض المواعيد.</p>
+      <div id="timeOptions" class="time-options">
+        <div class="empty-slots" data-ar="المواعيد هتظهر هنا بعد اختيار اليوم" data-en="Time slots will appear here after you choose a day">المواعيد هتظهر هنا بعد اختيار اليوم</div>
+      </div>
+    </div>
+
+    <form id="bookingForm" class="clinic-form">
+      <div class="step-title">
+        <span>3</span>
+        <h3 data-ar="بيانات الحجز" data-en="Your details">بيانات الحجز</h3>
+      </div>
+
+      <div class="selected-summary" id="selectedSummary">لم يتم اختيار موعد بعد</div>
+
+      <label for="patientName" data-ar="الاسم بالكامل" data-en="Full Name">الاسم بالكامل</label>
+      <input type="text" id="patientName" required autocomplete="name"
+        placeholder="اكتبي اسمك بالكامل"
+        data-placeholder-ar="اكتبي اسمك بالكامل"
+        data-placeholder-en="Enter your full name">
+
+      <label for="patientPhone" data-ar="رقم الهاتف" data-en="Phone Number">رقم الهاتف</label>
+      <input type="tel" id="patientPhone" required pattern="[0-9+ ]{10,15}"
+        autocomplete="tel" placeholder="01XXXXXXXXX">
+
+      <div class="form-grid">
+        <div>
+          <label for="patientAge" data-ar="العمر" data-en="Age">العمر</label>
+          <input type="number" id="patientAge" min="1" max="120"
+            placeholder="العمر"
+            data-placeholder-ar="العمر"
+            data-placeholder-en="Age">
+        </div>
+
+        <div>
+          <label for="visitType" data-ar="نوع الزيارة" data-en="Visit Type">نوع الزيارة</label>
+          <select id="visitType" required>
+            <option value="كشف جديد" data-ar="كشف جديد" data-en="New examination">كشف جديد</option>
+            <option value="متابعة" data-ar="متابعة" data-en="Follow-up">متابعة</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="visitReason" data-ar="سبب الزيارة (اختياري)" data-en="Reason for visit (optional)">سبب الزيارة (اختياري)</label>
+      <textarea id="visitReason" rows="3"
+        placeholder="اكتبي سبب الزيارة (اختياري)"
+        data-placeholder-ar="اكتبي سبب الزيارة (اختياري)"
+        data-placeholder-en="Reason for visit (optional)"></textarea>
+
+      <button type="submit" class="submit-btn"
+        data-ar="تأكيد طلب الحجز" data-en="Confirm booking request">
+        تأكيد طلب الحجز
+      </button>
+
+      <p id="bookingMessage" class="message" aria-live="polite"></p>
+
+      <p class="privacy-note"
+        data-ar="إرسال الطلب لا يعني تأكيد الموعد نهائيًا؛ ستتواصل العيادة معك للتأكيد."
+        data-en="Submitting a request does not confirm the appointment. The clinic will contact you to confirm.">
+        إرسال الطلب لا يعني تأكيد الموعد نهائيًا؛ ستتواصل العيادة معك للتأكيد.
+      </p>
+    </form>
+
+  </div>
+</section>
+
+<section class="content-section" id="login">
+  <div class="section-heading">
+    <span>02</span>
+    <h2 data-ar="دخول فريق العمل" data-en="Staff Login">دخول فريق العمل</h2>
+    <p data-ar="اختاري القسم الخاص بك للدخول" data-en="Choose your department">اختاري القسم الخاص بك للدخول</p>
+  </div>
+
+  <div class="staff-options">
+    <button class="staff-card" type="button" onclick="openDashboard('doctor')">
+      <span>♙</span>
+      <h3 data-ar="دخول الدكتورة" data-en="Doctor Login">دخول الدكتورة</h3>
+      <p data-ar="لوحة تحكم د. أماني" data-en="Dr. Amany Dashboard">لوحة تحكم د. أماني</p>
+    </button>
+
+    <button class="staff-card" type="button" onclick="openDashboard('secretary')">
+      <span>♧</span>
+      <h3 data-ar="دخول السكرتارية" data-en="Secretary Login">دخول السكرتارية</h3>
+      <p data-ar="إدارة الحجوزات والمواعيد" data-en="Manage appointments">إدارة الحجوزات والمواعيد</p>
+    </button>
+  </div>
+</section>
+
+<section class="content-section dashboard" id="dashboard" hidden>
+  <div class="dashboard-header">
+    <div>
+      <span class="tag">DR. AMANY MANSOUR CLINIC</span>
+      <h2 id="dashboardTitle">لوحة التحكم</h2>
+    </div>
+    <button class="small-btn" type="button" onclick="closeDashboard()" data-ar="خروج" data-en="Logout">خروج</button>
+  </div>
+
+  <div class="dashboard-stats">
+    <div class="stat-card">
+      <span>▤</span>
+      <p data-ar="إجمالي طلبات الحجز" data-en="Total booking requests">إجمالي طلبات الحجز</p>
+      <strong id="totalBookings">0</strong>
+    </div>
+    <div class="stat-card">
+      <span>◷</span>
+      <p data-ar="طلبات قيد الانتظار" data-en="Pending requests">طلبات قيد الانتظار</p>
+      <strong id="pendingBookings">0</strong>
+    </div>
+  </div>
+
+  <h3 data-ar="طلبات حجز المرضى" data-en="Patient booking requests">طلبات حجز المرضى</h3>
+
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th data-ar="اسم المريض" data-en="Patient name">اسم المريض</th>
+          <th data-ar="الهاتف" data-en="Phone">الهاتف</th>
+          <th data-ar="العمر" data-en="Age">العمر</th>
+          <th data-ar="نوع الزيارة" data-en="Visit type">نوع الزيارة</th>
+          <th data-ar="التاريخ" data-en="Date">التاريخ</th>
+          <th data-ar="الساعة" data-en="Time">الساعة</th>
+          <th data-ar="سبب الزيارة" data-en="Reason">سبب الزيارة</th>
+          <th data-ar="الحالة" data-en="Status">الحالة</th>
+        </tr>
+      </thead>
+      <tbody id="bookingsTable"></tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-logo">DR. AMANY MANSOUR CLINIC</div>
+  <p data-ar="رعاية طبية واهتمام بصحتك" data-en="Medical care with attention to your health">رعاية طبية واهتمام بصحتك</p>
+  <p data-ar="جميع الحقوق محفوظة © د. أماني منصور" data-en="All Rights Reserved © Dr. Amany Mansour">جميع الحقوق محفوظة © د. أماني منصور</p>
+</footer>
+
+<!-- تحميل مكتبة Supabase وملف الاتصال -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="supabase.js"></script>
+
+<script>
+
+const bookingForm = document.getElementById("bookingForm");
+const dayOptions = document.getElementById("dayOptions");
+const timeOptions = document.getElementById("timeOptions");
+const selectedSummary = document.getElementById("selectedSummary");
+
+let selectedDate = "";
+let selectedTime = "";
+let selectedTimeValue = "";
+let isEnglish = false;
+
+const clinicSchedule = {
+  0: { start: 14, end: 17 },
+  1: { start: 17, end: 20 },
+  2: { start: 17, end: 20 },
+  3: { start: 14, end: 17 }
+};
+
+function dateKey(date) {
+  return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
+}
+
+function formatDate(date) {
+  return new Intl.DateTimeFormat(isEnglish ? "en-GB" : "ar-EG", {
+    weekday: "long",
+    day: "numeric",
+    month: "long"
+  }).format(date);
+}
+
+function formatTime(hour) {
+  if (isEnglish) {
+    return `${hour % 12 || 12}:00 ${hour < 12 ? "AM" : "PM"}`;
+  }
+  return `${hour % 12 || 12}:00 ${hour < 12 ? "ص" : "م"}`;
+}
+
+function buildDays() {
+  dayOptions.innerHTML = "";
+  const today = new Date();
+  let count = 0;
+
+  for (let offset = 0; offset < 21 && count < 8; offset++) {
+    const date = new Date(
+      today.getFullYear(),
+      today.getMonth(),
+      today.getDate() + offset
+    );
+
+    if (!clinicSchedule[date.getDay()]) continue;
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "day-option";
+
+    button.innerHTML = `
+      <strong>${offset === 0
+        ? (isEnglish ? "Today" : "النهارده")
+        : offset === 1
+        ? (isEnglish ? "Tomorrow" : "بكرة")
+        : formatDate(date)}</strong>
+      <small>${formatDate(date)}</small>
+    `;
+
+    button.addEventListener("click", () => selectDay(date, button));
+    dayOptions.appendChild(button);
+    count++;
+  }
+
+  const first = dayOptions.querySelector("button");
+  if (first) first.click();
+}
+
+function selectDay(date, button) {
+  selectedDate = dateKey(date);
+  selectedTime = "";
+  selectedTimeValue = "";
+
+  dayOptions.querySelectorAll(".day-option").forEach(el => {
+    el.classList.remove("selected");
+  });
+
+  button.classList.add("selected");
+
+  const schedule = clinicSchedule[date.getDay()];
+  timeOptions.innerHTML = "";
+
+  for (let hour = schedule.start; hour < schedule.end; hour++) {
+    const slot = document.createElement("button");
+    slot.type = "button";
+    slot.className = "time-option";
+    slot.textContent = formatTime(hour);
+
+    slot.addEventListener("click", () => {
+      selectedTime = formatTime(hour);
+      selectedTimeValue = `${String(hour).padStart(2, "0")}:00`;
+
+      timeOptions.querySelectorAll(".time-option").forEach(el => {
+        el.classList.remove("selected");
+      });
+
+      slot.classList.add("selected");
+      updateSummary();
+    });
+
+    timeOptions.appendChild(slot);
+  }
+
+  document.getElementById("timeHint").textContent = isEnglish
+    ? `Available times for ${formatDate(date)}`
+    : `المواعيد المتاحة يوم ${formatDate(date)}`;
+
+  updateSummary();
+}
+
+function updateSummary() {
+  if (!selectedDate) {
+    selectedSummary.textContent = isEnglish
+      ? "No appointment selected yet"
+      : "لم يتم اختيار موعد بعد";
+    return;
+  }
+
+  const date = new Date(selectedDate + "T12:00:00");
+
+  selectedSummary.textContent = selectedTime
+    ? (isEnglish
+        ? `Selected: ${formatDate(date)} — ${selectedTime}`
+        : `الموعد المختار: ${formatDate(date)} — ${selectedTime}`)
+    : (isEnglish
+        ? `Selected day: ${formatDate(date)} — choose a time`
+        : `اليوم المختار: ${formatDate(date)} — اختاري الساعة`);
+}
+
+function getBookings() {
+  try {
+    return JSON.parse(localStorage.getItem("clinicBookings") || "[]");
+  } catch (error) {
+    return [];
+  }
+}
+
+bookingForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const message = document.getElementById("bookingMessage");
+  const submitButton = bookingForm.querySelector('button[type="submit"]');
+
+  if (!selectedDate || !selectedTimeValue) {
+    message.textContent = isEnglish
+      ? "Please choose a day and time first."
+      : "من فضلك اختاري اليوم والساعة أولًا.";
+    message.className = "message error";
+    return;
+  }
+
+  const name = document.getElementById("patientName").value.trim();
+  const phone = document.getElementById("patientPhone").value.trim();
+  const ageInput = document.getElementById("patientAge").value;
+  const age = ageInput ? Number(ageInput) : null;
+  const visitType = document.getElementById("visitType").value;
+  const reason = document.getElementById("visitReason").value.trim();
+
+  if (!name || !phone) return;
+
+  const supabase = window.supabaseClient;
+
+  if (!supabase) {
+    message.textContent = isEnglish
+      ? "Database connection is not ready. Please try again."
+      : "الاتصال بقاعدة البيانات غير جاهز. حاولي مرة أخرى.";
+    message.className = "message error";
+    return;
+  }
+
+  submitButton.disabled = true;
+  submitButton.textContent = isEnglish ? "Saving..." : "جارٍ تسجيل الحجز...";
+
+  try {
+    const patientId = crypto.randomUUID();
+
+    const { error: patientError } = await supabase
+      .from("patients")
+      .insert({
+        id: patientId,
+        full_name: name,
+        phone: phone,
+        age: age
+      });
+
+    if (patientError) throw patientError;
+
+    const appointmentNotes =
+      `نوع الزيارة: ${visitType}` +
+      (reason ? `\nسبب الزيارة: ${reason}` : "");
+
+    const { error: appointmentError } = await supabase
+      .from("appointments")
+      .insert({
+        patient_id: patientId,
+        appointment_date: selectedDate,
+        appointment_time: selectedTimeValue,
+        notes: appointmentNotes
+      });
+
+    if (appointmentError) throw appointmentError;
+
+    const booking = {
+      id: patientId,
+      name: name,
+      phone: phone,
+      age: age || "",
+      visitType: visitType,
+      date: selectedDate,
+      time: selectedTime,
+      reason: reason,
+      status: "قيد الانتظار"
+    };
+
+    const bookings = getBookings();
+    bookings.push(booking);
+    localStorage.setItem("clinicBookings", JSON.stringify(bookings));
+
+    message.textContent = isEnglish
+      ? "Your request has been saved successfully. The clinic will contact you to confirm."
+      : "تم تسجيل طلب الحجز بنجاح. ستتواصل معك العيادة لتأكيد الموعد.";
+
+    message.className = "message success";
+
+    bookingForm.reset();
+    selectedTime = "";
+    selectedTimeValue = "";
+
+    timeOptions.querySelectorAll(".time-option").forEach(el => {
+      el.classList.remove("selected");
+    });
+
+    updateSummary();
+
+  } catch (error) {
+    console.error("Booking error:", error);
+
+    message.textContent = isEnglish
+      ? "Could not save your booking. Please try again later."
+      : "حصلت مشكلة أثناء تسجيل الحجز. حاولي مرة أخرى.";
+
+    message.className = "message error";
+
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = isEnglish
+      ? "Confirm booking request"
+      : "تأكيد طلب الحجز";
+  }
+});
+
+function openDashboard(role) {
+  const password = prompt(
+    isEnglish ? "Enter the demo access code:" : "أدخلي رمز الدخول التجريبي:"
+  );
+
+  const demoPasswords = {
+    doctor: "1234",
+    secretary: "5678"
+  };
+
+  if (password !== demoPasswords[role]) {
+    alert(isEnglish ? "Incorrect access code" : "رمز الدخول غير صحيح");
+    return;
+  }
+
+  document.getElementById("dashboard").hidden = false;
+
+  document.getElementById("dashboardTitle").textContent =
+    role === "doctor"
+      ? (isEnglish ? "Doctor Dashboard" : "لوحة تحكم الدكتورة")
+      : (isEnglish ? "Secretary Dashboard" : "لوحة تحكم السكرتارية");
+
+  renderBookings();
+
+  document.getElementById("dashboard").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function renderBookings() {
+  const bookings = getBookings();
+  const table = document.getElementById("bookingsTable");
+
+  table.innerHTML = "";
+
+  document.getElementById("totalBookings").textContent = bookings.length;
+
+  document.getElementById("pendingBookings").textContent =
+    bookings.filter(item => item.status === "قيد الانتظار").length;
+
+  bookings.forEach(item => {
+    const row = document.createElement("tr");
+
+    const values = [
+      item.name,
+      item.phone,
+      item.age || "-",
+      item.visitType || "-",
+      item.date,
+      item.time || "-",
+      item.reason || "-",
+      isEnglish ? "Pending" : item.status
+    ];
+
+    values.forEach(value => {
+      const cell = document.createElement("td");
+      cell.textContent = value;
+      row.appendChild(cell);
+    });
+
+    table.appendChild(row);
+  });
+
+  if (bookings.length === 0) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+
+    cell.colSpan = 8;
+    cell.textContent = isEnglish
+      ? "No bookings yet"
+      : "لا توجد حجوزات حتى الآن";
+
+    row.appendChild(cell);
+    table.appendChild(row);
+  }
+}
+
+function closeDashboard() {
+  document.getElementById("dashboard").hidden = true;
+
+  document.getElementById("login").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+function changeLanguage() {
+  isEnglish = !isEnglish;
+
+  const html = document.documentElement;
+  html.lang = isEnglish ? "en" : "ar";
+  html.dir = isEnglish ? "ltr" : "rtl";
+
+  document.querySelectorAll("[data-ar]").forEach(el => {
+    if (el.dataset.en !== undefined) {
+      el.textContent = isEnglish ? el.dataset.en : el.dataset.ar;
+    }
+  });
+
+  document.querySelectorAll("[data-placeholder-ar]").forEach(el => {
+    el.placeholder = isEnglish
+      ? el.dataset.placeholderEn
+      : el.dataset.placeholderAr;
+  });
+
+  document.querySelector(".lang-btn").textContent =
+    isEnglish ? "العربية" : "English";
+
+  buildDays();
+
+  if (!document.getElementById("dashboard").hidden) {
+    renderBookings();
+  }
+}
+
+buildDays();
+
+</script>
+
+</body>
+</html>

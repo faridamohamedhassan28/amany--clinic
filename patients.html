@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إدارة المرضى - Amany Clinic</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',sans-serif;background:#f4f7fb;color:#263449}
+.page{max-width:1150px;margin:auto;padding:30px 20px}
+.header{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:15px}
+.header h1{color:#173b50;font-size:25px}
+.header p{color:#8997a8;font-size:13px}
+.back{background:#173b50;color:white;padding:10px 18px;border-radius:8px;text-decoration:none;font-size:12px}
+.card{background:white;padding:25px;border-radius:14px;margin-bottom:25px;box-shadow:0 3px 15px #00000008}
+.card h2{color:#173b50;font-size:19px;margin-bottom:8px}
+.card>p{color:#98a4b2;font-size:12px;margin-bottom:22px}
+h3{color:#287080;font-size:15px;margin:22px 0 15px}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:13px;font-weight:600}
+.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid #dfe6ed;border-radius:8px;font-family:inherit;font-size:13px;background:#fbfcfd}
+.field textarea{min-height:90px}
+.full{grid-column:1/-1}
+.buttons{display:flex;gap:12px;margin-top:25px}
+button{border:none;padding:12px 25px;border-radius:8px;font-family:inherit;cursor:pointer}
+.save{background:#173b50;color:white}
+.clear{background:#edf1f5;color:#526477}
+button:disabled{opacity:.6;cursor:not-allowed}
+#message{margin-top:15px;font-size:13px;white-space:pre-wrap}
+.success{color:#21866e}
+.error{color:#c0392b}
+.search{width:100%;padding:12px;border:1px solid #dfe6ed;border-radius:8px;font-family:inherit;margin-bottom:18px}
+.table-container{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:500px}
+th{background:#f4f7fb;padding:14px;text-align:right;font-size:12px}
+td{padding:14px;border-bottom:1px solid #edf0f3;font-size:12px}
+.patient-link{color:#287080;font-weight:700;text-decoration:none}
+.patient-link:hover{text-decoration:underline}
+#emptyMessage{text-align:center;color:#98a4b2;padding:20px}
+footer{text-align:center;color:#98a4b2;font-size:11px;padding:20px}
+@media(max-width:600px){
+.header{flex-direction:column;align-items:flex-start}
+.form-grid{grid-template-columns:1fr}
+.full{grid-column:auto}
+.buttons{flex-direction:column}
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<header class="header">
+    <div>
+        <h1>إدارة المرضى</h1>
+        <p>عيادة د. أماني منصور - الباطنة</p>
+    </div>
+    <a href="dashboard.html" class="back">العودة للوحة التحكم</a>
+</header>
+
+<section class="card">
+    <h2>➕ تسجيل مريض جديد</h2>
+    <p>أدخلي البيانات الشخصية والطبية للمريض</p>
+
+    <form id="patientForm">
+        <h3>البيانات الشخصية</h3>
+
+        <div class="form-grid">
+            <div class="field">
+                <label>اسم المريض بالكامل *</label>
+                <input type="text" id="name" required>
+            </div>
+
+            <div class="field">
+                <label>رقم الموبايل</label>
+                <input type="tel" id="phone">
+            </div>
+
+            <div class="field">
+                <label>تاريخ الميلاد</label>
+                <input type="date" id="birthDate">
+            </div>
+
+            <div class="field">
+                <label>السن</label>
+                <input type="number" id="age" min="0" max="120">
+            </div>
+
+            <div class="field">
+                <label>النوع</label>
+                <select id="gender">
+                    <option value="">اختاري النوع</option>
+                    <option value="ذكر">ذكر</option>
+                    <option value="أنثى">أنثى</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label>العنوان</label>
+                <input type="text" id="address">
+            </div>
+
+            <div class="field full">
+                <label>الشكوى الرئيسية</label>
+                <textarea id="complaint"></textarea>
+            </div>
+
+            <div class="field full">
+                <label>التاريخ المرضي</label>
+                <textarea id="history"></textarea>
+            </div>
+
+            <div class="field full">
+                <label>ملاحظات إضافية</label>
+                <textarea id="notes"></textarea>
+            </div>
+        </div>
+
+        <div class="buttons">
+            <button type="submit" class="save" id="saveButton">
+                حفظ بيانات المريض
+            </button>
+            <button type="reset" class="clear">مسح البيانات</button>
+        </div>
+
+        <p id="message"></p>
+    </form>
+</section>
+
+<section class="card">
+    <h2>👥 قائمة المرضى المسجلين</h2>
+    <p>اضغطي على اسم المريض لفتح ملفه الطبي</p>
+
+    <input type="search" id="searchPatient" class="search"
+    placeholder="ابحثي باسم المريض أو رقم الهاتف">
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>اسم المريض</th>
+                    <th>رقم الهاتف</th>
+                    <th>السن</th>
+                    <th>النوع</th>
+                </tr>
+            </thead>
+            <tbody id="patientsTable"></tbody>
+        </table>
+    </div>
+
+    <div id="emptyMessage">جاري تحميل المرضى...</div>
+</section>
+
+<footer>© 2026 Amany Clinic - All Rights Reserved</footer>
+</div>
+
+<!-- تحميل Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="supabase.js"></script>
+
+<script>
+"use strict";
+
+const form = document.getElementById("patientForm");
+const table = document.getElementById("patientsTable");
+const message = document.getElementById("message");
+const search = document.getElementById("searchPatient");
+const saveButton = document.getElementById("saveButton");
+const emptyMessage = document.getElementById("emptyMessage");
+
+let supabaseClient = window.supabaseClient;
+let patients = [];
+let currentUser = null;
+
+function showMessage(text, type) {
+    message.textContent = text;
+    message.className = type;
+}
+
+function setLoading(loading) {
+    saveButton.disabled = loading;
+    saveButton.textContent = loading ? "جاري الحفظ..." : "حفظ بيانات المريض";
+}
+
+function getPatientNotes() {
+    const birthDate = document.getElementById("birthDate").value.trim();
+    const complaint = document.getElementById("complaint").value.trim();
+    const history = document.getElementById("history").value.trim();
+    const notes = document.getElementById("notes").value.trim();
+
+    return [
+        "تاريخ الميلاد: " + (birthDate || "غير مسجل"),
+        "الشكوى الرئيسية: " + (complaint || "غير مسجلة"),
+        "التاريخ المرضي: " + (history || "غير مسجل"),
+        "ملاحظات إضافية: " + (notes || "لا توجد")
+    ].join("\n\n");
+}
+
+async function checkLogin() {
+    if (!supabaseClient) {
+        showMessage(
+            "تعذر تحميل اتصال قاعدة البيانات. راجعي ملف supabase.js.",
+            "error"
+        );
+        return false;
+    }
+
+    const { data, error } = await supabaseClient.auth.getUser();
+
+    if (error || !data.user) {
+        showMessage(
+            "لا يوجد حساب مسجل الدخول حاليًا. سجلي الدخول بحساب العيادة أولًا.",
+            "error"
+        );
+        return false;
+    }
+
+    currentUser = data.user;
+    return true;
+}
+
+async function loadPatients() {
+    const loggedIn = await checkLogin();
+
+    if (!loggedIn) {
+        emptyMessage.textContent = "يجب تسجيل الدخول لعرض المرضى.";
+        return;
+    }
+
+    emptyMessage.textContent = "جاري تحميل المرضى...";
+
+    const { data, error } = await supabaseClient
+        .from("patients")
+        .select("id, full_name, phone, age, gender, address, notes, created_at")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        console.error("Supabase patients error:", error);
+        emptyMessage.textContent = "تعذر تحميل المرضى: " + error.message;
+        return;
+    }
+
+    patients = data || [];
+    displayPatients();
+}
+
+function displayPatients() {
+    const keyword = search.value.trim().toLowerCase();
+    table.innerHTML = "";
+
+    const filtered = patients.filter(patient => {
+        const name = (patient.full_name || "").toLowerCase();
+        const phone = (patient.phone || "").toLowerCase();
+
+        return name.includes(keyword) || phone.includes(keyword);
+    });
+
+    emptyMessage.style.display = filtered.length === 0 ? "block" : "none";
+    emptyMessage.textContent = "لا يوجد مرضى مسجلون حتى الآن.";
+
+    filtered.forEach(patient => {
+        const row = document.createElement("tr");
+
+        const nameCell = document.createElement("td");
+        const link = document.createElement("a");
+
+        link.className = "patient-link";
+        link.textContent = patient.full_name;
+        link.href = "patient-profile.html?id=" + encodeURIComponent(patient.id);
+
+        nameCell.appendChild(link);
+        row.appendChild(nameCell);
+
+        [
+            patient.phone || "—",
+            patient.age ?? "—",
+            patient.gender || "—"
+        ].forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
+            row.appendChild(cell);
+        });
+
+        table.appendChild(row);
+    });
+}
+
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+    showMessage("", "");
+    setLoading(true);
+
+    try {
+        if (!currentUser) {
+            const loggedIn = await checkLogin();
+            if (!loggedIn) {
+                setLoading(false);
+                return;
+            }
+        }
+
+        const name = document.getElementById("name").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const ageValue = document.getElementById("age").value;
+        const age = ageValue === "" ? null : Number(ageValue);
+
+        if (!name) {
+            showMessage("اكتبي اسم المريض أولًا.", "error");
+            return;
+        }
+
+        if (age !== null && (!Number.isInteger(age) || age < 0 || age > 120)) {
+            showMessage("راجعي السن المدخل.", "error");
+            return;
+        }
+
+        const patient = {
+            full_name: name,
+            phone: phone || null,
+            age: age,
+            gender: document.getElementById("gender").value || null,
+            address: document.getElementById("address").value.trim() || null,
+            notes: getPatientNotes(),
+            created_by: currentUser.id
+        };
+
+        const { data, error } = await supabaseClient
+            .from("patients")
+            .insert(patient)
+            .select()
+            .single();
+
+        if (error) {
+            console.error("Patient save error:", error);
+            showMessage("لم يتم حفظ المريض: " + error.message, "error");
+            return;
+        }
+
+        showMessage("تم تسجيل المريض بنجاح ❤️", "success");
+        form.reset();
+
+        await loadPatients();
+
+    } catch (error) {
+        console.error(error);
+        showMessage("حدث خطأ غير متوقع أثناء الحفظ.", "error");
+    } finally {
+        setLoading(false);
+    }
+});
+
+search.addEventListener("input", displayPatients);
+
+document.addEventListener("DOMContentLoaded", loadPatients);
+</script>
+
+</body>
+</html>
